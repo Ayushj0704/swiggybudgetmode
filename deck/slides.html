@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Budget Mode — 10-slide deck</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #e9eaee; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: #1c1c1c; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { position: relative; width: 1280px; height: 720px; overflow: hidden; background: #fff; padding: 46px 62px; page-break-after: always; break-after: page; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .slide::after { content: "Budget Mode · student concept · synthetic data caveat applies"; position: absolute; left: 62px; bottom: 18px; font-size: 11px; color: #9a9ca5; letter-spacing: .02em; }
+  .kicker { margin: 0 0 8px; color: #e46e0a; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  h1, h2, h3, p { margin-top: 0; }
+  h1 { margin-bottom: 12px; font-size: 58px; line-height: .98; letter-spacing: -.045em; }
+  h2 { margin-bottom: 18px; font-size: 42px; line-height: 1.04; letter-spacing: -.04em; }
+  h3 { margin-bottom: 6px; font-size: 20px; line-height: 1.15; letter-spacing: -.02em; }
+  p, li { font-size: 17px; line-height: 1.42; }
+  .muted { color: #686b78; }
+  .small { font-size: 13px; line-height: 1.4; }
+  .accent { color: #e46e0a; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { border: 1px solid #e8e8ea; border-radius: 16px; background: #fff; padding: 18px 20px; box-shadow: 0 2px 10px rgba(28,28,28,.05); }
+  .soft { background: #fff4e6; border-color: #f4d3b4; }
+  .caveat { margin: 0 0 16px; padding: 10px 14px; border-left: 5px solid #fc8019; background: #fff4e6; color: #7a4309; font-size: 15px; font-weight: 700; }
+  .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #fff4e6; color: #a04b00; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+  .cover { padding: 0; display: grid; grid-template-columns: 1.05fr .95fr; }
+  .cover-left { padding: 64px 58px; background: #fff; display: flex; flex-direction: column; justify-content: center; }
+  .cover-right { position: relative; overflow: hidden; background: #fc8019; }
+  .cover-right img { width: 100%; height: 100%; object-fit: cover; opacity: .92; }
+  .cover-right::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(252,128,25,.2), rgba(0,0,0,.15)); }
+  .brandline { display: flex; align-items: center; gap: 12px; margin-bottom: 38px; }
+  .mark { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; background: #fc8019; color: #fff; font-size: 22px; font-weight: 900; }
+  .brandname { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  .cover h1 { font-size: 76px; }
+  .cover .sub { margin: 0 0 30px; color: #3f3f46; font-size: 23px; line-height: 1.25; }
+  .cover-meta { margin-top: 22px; padding-top: 18px; border-top: 1px solid #e8e8ea; font-size: 14px; color: #686b78; }
+  .cover-meta strong { color: #1c1c1c; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0 18px; }
+  .compare .card { min-height: 150px; }
+  .big-num { font-size: 40px; font-weight: 850; letter-spacing: -.04em; color: #1c1c1c; }
+  .big-num.orange { color: #e46e0a; }
+  .label { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #686b78; }
+  .quote-card { padding: 15px 18px; border: 1px solid #e8e8ea; border-left: 4px solid #fc8019; border-radius: 0 12px 12px 0; background: #fafafa; font-size: 15px; line-height: 1.4; }
+  .metric { padding: 15px 16px; border: 1px solid #e8e8ea; border-radius: 14px; background: #fff; }
+  .metric .num { font-size: 32px; font-weight: 850; letter-spacing: -.04em; color: #1c1c1c; }
+  .metric .cap { margin-top: 2px; font-size: 12px; line-height: 1.3; color: #686b78; }
+  .metric .count { margin-top: 5px; font-size: 11px; font-weight: 700; color: #9a9ca5; }
+  .verdict { font-size: 14px; line-height: 1.38; }
+  .verdict li { font-size: 14px; line-height: 1.38; margin-bottom: 7px; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 7px; }
+  .steps { list-style: none; padding: 0; margin: 0; }
+  .steps li { display: flex; gap: 14px; margin-bottom: 14px; font-size: 17px; }
+  .steps .n { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fc8019; color: #fff; font-size: 14px; font-weight: 800; }
+  .phone-strip { display: flex; justify-content: center; align-items: flex-start; gap: 20px; margin-top: 8px; }
+  .phone-item { width: 198px; text-align: center; }
+  .phone-item img { width: 100%; height: 432px; object-fit: cover; object-position: top; border-radius: 17px; border: 1px solid #dedee3; box-shadow: 0 10px 24px rgba(28,28,28,.14); background: #f0f0f2; }
+  .phone-item .cap { margin-top: 8px; font-size: 12px; font-weight: 700; color: #3f3f46; }
+  .phone-item .sub { font-size: 11px; color: #686b78; }
+  .hero-phone { text-align: center; }
+  .hero-phone img { width: 270px; height: 500px; object-fit: cover; object-position: center bottom; border-radius: 22px; border: 1px solid #dedee3; box-shadow: 0 16px 36px rgba(28,28,28,.16); }
+  table { width: 100%; border-collapse: collapse; }
+  th { padding: 8px 10px; border-bottom: 2px solid #1c1c1c; color: #1c1c1c; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-align: left; text-transform: uppercase; }
+  td { padding: 8px 10px; border-bottom: 1px solid #e8e8ea; font-size: 13px; line-height: 1.32; vertical-align: top; }
+  td:first-child { font-weight: 700; }
+  tr:last-child td { border-bottom: 0; }
+  .risk-high td:nth-child(2) { color: #9a2d1b; font-weight: 700; }
+  .risk-amber td:nth-child(2) { color: #8a4500; font-weight: 700; }
+  .roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 22px 0 20px; }
+  .roadmap .card { position: relative; min-height: 210px; padding-top: 22px; }
+  .roadmap .week { font-size: 38px; font-weight: 850; letter-spacing: -.04em; color: #e46e0a; line-height: 1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip { padding: 6px 10px; border: 1px solid #e8e8ea; border-radius: 999px; background: #fafafa; font-size: 12px; font-weight: 700; color: #3f3f46; }
+  .refs li { font-size: 15px; margin-bottom: 9px; }
+  .thanks { margin-top: 20px; padding: 18px 20px; border-radius: 16px; background: #fc8019; color: #fff; }
+  .thanks h2 { margin: 0; color: #fff; font-size: 34px; }
+  .thanks p { margin: 4px 0 0; color: #fff; font-size: 15px; }
+  .fin-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 34px; align-items: center; }
+  .metric-line { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #e8e8ea; font-size: 15px; }
+  .metric-line strong { text-align: right; }
+  .decision { margin-top: 16px; padding: 14px 16px; border: 1px dashed #e46e0a; border-radius: 12px; background: #fffaf4; font-size: 14px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide cover">
+  <div class="cover-left">
+    <div class="brandline"><div class="mark">₹</div><div class="brandname">Budget Mode</div></div>
+    <p class="kicker">Student meals · final bill included</p>
+    <h1>Know the cap. See the real bill.</h1>
+    <p class="sub">Student meals that fit the <strong>final payable</strong> — after items, delivery, platform fee, GST and the best valid coupon.</p>
+    <div class="cover-meta">
+      <strong>Team:</strong> [Team name] — [Member 1], [Member 2], [Member 3]<br />
+      <strong>Event:</strong> [Event] · [Date] · [Campus]
+    </div>
+  </div>
+  <div class="cover-right"><img src="../assets/food/rolls.jpg" alt="Sample food photo" /></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <p class="kicker">Slide 2 · The problem</p>
+  <h2>The menu price is not the bill.</h2>
+  <div class="grid2">
+    <div>
+      <div class="compare">
+        <div class="card"><div class="label">Menu price</div><div class="big-num">₹109</div><div class="small muted">Paneer Roll</div></div>
+        <div class="card soft"><div class="label">Final payable</div><div class="big-num orange">₹190+</div><div class="small muted">after fees, GST + minimum rules</div></div>
+      </div>
+      <p class="small muted" style="margin-bottom:0">Illustrative comparison. Live totals depend on the real bill.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Students often decide late, then discover the final number at checkout.</li>
+        <li>Existing apps optimise discovery and upsell.</li>
+        <li>Budget Mode optimises <strong>fit and certainty</strong>.</li>
+      </ul>
+      <div class="quote-card" style="margin-bottom:10px"><strong>Interview 1 (hosteller, CSE):</strong> checks the total only on the final payment screen.</div>
+      <div class="quote-card"><strong>Interview 2 (hosteller, CSE):</strong> flagged late-night delivery to the hostel gate.</div>
+      <p class="small muted" style="margin-top:10px">Two anonymised qualitative interviews — separate from the 65 synthetic rows.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="kicker">Slide 3 · Evidence</p>
+  <h2>What the concept test suggests</h2>
+  <div class="caveat">SYNTHETIC CONCEPT-TEST DATASET: 65 simulated responses, not 65 real respondents. Directional only.</div>
+  <div class="grid2" style="grid-template-columns: 1.1fr .9fr; gap: 28px;">
+    <div class="grid3">
+      <div class="metric"><div class="num">69.2%</div><div class="cap">sometimes/definitely abandon after final bill</div><div class="count">45 / 65</div></div>
+      <div class="metric"><div class="num">53.8%</div><div class="cap">take 5+ minutes to decide</div><div class="count">35 / 65</div></div>
+      <div class="metric"><div class="num">60.0%</div><div class="cap">select reducing delivery charges</div><div class="count">39 / 65</div></div>
+      <div class="metric"><div class="num">35.4%</div><div class="cap">use coupons</div><div class="count">23 / 65</div></div>
+      <div class="metric"><div class="num">44.6%</div><div class="cap">choose a cheaper restaurant</div><div class="count">29 / 65</div></div>
+      <div class="metric"><div class="num">78.5%</div><div class="cap">Budget Mode acceptance: Yes + Maybe</div><div class="count">51 / 65</div></div>
+    </div>
+    <div class="verdict">
+      <h3>What the data supports</h3>
+      <ul>
+        <li><strong>Supported (directionally):</strong> price pain, delivery-charge sensitivity, acceptance interest.</li>
+        <li><strong>Partial:</strong> offers/minimum-order issues. Coupon use is 23/65, not a majority.</li>
+        <li><strong>Time supported, reason not:</strong> 35/65 take 5+ minutes.</li>
+        <li><strong>Not tested by the survey:</strong> hostel-gate/late-delivery — interviews only.</li>
+      </ul>
+      <p class="small muted">Acceptance split: Yes 17 (26.2%) · Maybe 34 (52.3%) · No 14 (21.5%).<br />Watch the arithmetic: 35/65 = 53.8%, not 60%.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <p class="kicker">Slide 4 · The solution</p>
+  <div class="fin-grid">
+    <div>
+      <h2>Set a cap, see the real bill.</h2>
+      <ol class="steps">
+        <li><span class="n">1</span><span><strong>Cap:</strong> ₹150, ₹200 or a custom budget.</span></li>
+        <li><span class="n">2</span><span><strong>Craving:</strong> search a dish, restaurant or craving; add category chips and a diet filter.</span></li>
+        <li><span class="n">3</span><span><strong>Meals:</strong> ranked closest to budget, then highest value. Every card shows the final payable and what is left.</span></li>
+        <li><span class="n">4</span><span><strong>Bill:</strong> receipt-style items, delivery, platform fee, GST, best valid coupon.</span></li>
+        <li><span class="n">5</span><span><strong>Done:</strong> “Order placed (simulated)”. No real order, payment or account.</span></li>
+      </ol>
+      <div class="decision" style="margin-top:4px"><strong>Plain-language fix:</strong> “₹1 left” means final payable is ₹1 <strong>below</strong> your budget. It is not a discount.</div>
+    </div>
+    <div class="hero-phone">
+      <img src="../docs/screenshots/results.png" alt="Results screen" />
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <p class="kicker">Slide 5 · Product journey</p>
+  <h2 style="margin-bottom:8px">A five-screen journey, demoed end to end.</h2>
+  <div class="phone-strip">
+    <div class="phone-item"><img src="../docs/screenshots/budget.png" alt="Budget screen" /><div class="cap">1 · Budget</div><div class="sub">₹150, ₹200, custom</div></div>
+    <div class="phone-item"><img src="../docs/screenshots/craving.png" alt="Craving screen" /><div class="cap">2 · Craving</div><div class="sub">search + chips + diet</div></div>
+    <div class="phone-item"><img src="../docs/screenshots/results.png" alt="Results screen" /><div class="cap">3 · Meals</div><div class="sub">photo, final bill, headroom</div></div>
+    <div class="phone-item"><img src="../docs/screenshots/bill.png" alt="Bill screen" /><div class="cap">4 · Bill</div><div class="sub">receipt lines + budget note</div></div>
+    <div class="phone-item"><img src="../docs/screenshots/done.png" alt="Done screen" /><div class="cap">5 · Done</div><div class="sub">simulated confirmation</div></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <p class="kicker">Slide 6 · Why this is stronger</p>
+  <h2 style="margin-bottom:12px">Built for trust, not just for looks.</h2>
+  <div class="grid2" style="grid-template-columns: 1.2fr .8fr; gap: 26px;">
+    <table>
+      <thead><tr><th>Choice</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Final-payable-first ranking</td><td>Solves the actual pain: surprise at checkout</td></tr>
+        <tr><td>Pure-function bill math</td><td>Every displayed total is tested and explainable</td></tr>
+        <tr><td>Transparent budget copy</td><td>“₹9 left in your ₹200 budget” is unambiguous</td></tr>
+        <tr><td>Sample-data default</td><td>Works offline, with no login or backend</td></tr>
+        <tr><td>Optional live MCP mode</td><td>Real Swiggy data can be tested locally without pretending the public demo is live</td></tr>
+        <tr><td>Honest labels</td><td>“Demo uses sample data” · “simulated order” · “no payment”</td></tr>
+        <tr><td>No account, no order tool</td><td>Lower privacy and safety risk</td></tr>
+        <tr><td>Local images + credits</td><td>Nice visuals without copying Swiggy branding</td></tr>
+      </tbody>
+    </table>
+    <div>
+      <h3>Selection-strengthening points</h3>
+      <ul class="verdict">
+        <li><strong>Narrow wedge:</strong> one decision — fit a final bill — not a full delivery clone.</li>
+        <li><strong>Guardrails:</strong> cart-replacement consent, capped quotes, no order/payment tools, memory-only tokens.</li>
+        <li><strong>Evidence honesty:</strong> synthetic survey labelled synthetic; interviews kept separate.</li>
+        <li><strong>Deployable:</strong> static sample app can ship on Vercel, Netlify or GitHub Pages today.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <p class="kicker">Slide 7 · Impact &amp; pilot</p>
+  <h2>What we would measure in a campus pilot.</h2>
+  <div class="grid2" style="grid-template-columns: 1.05fr .95fr; gap: 30px;">
+    <div class="card">
+      <h3>Proposed metrics and thresholds (not results)</h3>
+      <div class="metric-line"><span>Find a fitting meal in under 60 seconds</span><strong>≥ 60% of sessions</strong></div>
+      <div class="metric-line"><span>Correctly explain “left in budget”</span><strong>≥ 70%</strong></div>
+      <div class="metric-line"><span>Search → results rate</span><strong>track</strong></div>
+      <div class="metric-line"><span>Budget-fit and add-on acceptance</span><strong>track</strong></div>
+      <div class="metric-line"><span>Bill-screen bounce</span><strong>track</strong></div>
+      <div class="metric-line"><span>Material trust complaints</span><strong>target: none</strong></div>
+    </div>
+    <div>
+      <div class="card soft" style="margin-bottom:14px"><h3>4-week opt-in pilot</h3><p class="small" style="margin:0">Sample mode only for the first 2 weeks. No real orders. No personal data required. Short exit survey. Stop if participants report confusion about the simulated label.</p></div>
+      <div class="card"><h3>Why this design</h3><p class="small" style="margin:0">Measure whether a student can find a meal that fits and understand why — not downloads or “engagement”.</p></div>
+      <div class="chips"><span class="chip">campus pilot</span><span class="chip">consent-first</span><span class="chip">sample mode</span><span class="chip">comprehension check</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <p class="kicker">Slide 8 · Feasibility, risks &amp; mitigations</p>
+  <h2 style="margin-bottom:10px">What is real today, and what is not.</h2>
+  <table>
+    <thead><tr><th style="width:24%">Risk</th><th style="width:33%">Current reality</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr class="risk-high"><td>Public live Swiggy mode</td><td>Not safe to deploy as-is</td><td>Keep live mode local-only; publish static sample app</td></tr>
+      <tr><td>OAuth token handling</td><td>In-memory, single local session</td><td>Persistent encrypted storage, OAuth state + allowlist, CSRF before any hosted bridge</td></tr>
+      <tr><td>Multi-user isolation</td><td>Single-user local bridge</td><td>Per-user sessions and cart ownership before public hosting</td></tr>
+      <tr><td>Swiggy rate/cart caps</td><td>Live quotes are capped</td><td>Show cap clearly; sample mode for larger budgets; capped candidate list</td></tr>
+      <tr><td>Menu/variant gaps</td><td>Some items are skipped</td><td>Label live results as capped and non-exhaustive</td></tr>
+      <tr><td>Cart replacement</td><td>Live quotes overwrite the real test cart</td><td>Explicit consent screen; no order/payment tools; clear afterwards</td></tr>
+      <tr><td>Legal/brand</td><td>No affiliation or endorsement</td><td>Original Budget Mode branding; no Swiggy logo/trade dress copying</td></tr>
+      <tr class="risk-amber"><td>Evidence overclaim</td><td>Survey is synthetic</td><td>Repeat caveat on slide, README and demo; real pilot survey next</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <p class="kicker">Slide 9 · Next steps</p>
+  <h2>From concept test to confident pilot.</h2>
+  <div class="roadmap">
+    <div class="card"><div class="week">2</div><div class="label">weeks</div><h3 style="margin-top:10px">Replace assumptions</h3><p class="small muted" style="margin:0">Run a real, consented 30–50 student survey. Replace synthetic numbers with field data.</p></div>
+    <div class="card"><div class="week">4</div><div class="label">weeks</div><h3 style="margin-top:10px">Campus pilot</h3><p class="small muted" style="margin:0">Sample-mode pilot. Measure time-to-fit and budget-copy comprehension.</p></div>
+    <div class="card"><div class="week">8</div><div class="label">weeks</div><h3 style="margin-top:10px">Security decision</h3><p class="small muted" style="margin:0">Test live-mode security design. Decide whether a hosted bridge is in scope.</p></div>
+  </div>
+  <div class="grid2" style="gap:20px">
+    <div class="card"><h3>Product polish</h3><p class="small muted" style="margin:0">Saved cravings · veg-only quick filter · text receipt sharing · accessibility pass.</p></div>
+    <div class="decision" style="margin:0"><strong>Decision needed from mentors/judges:</strong> is a local-only live MCP proof acceptable, or should the public submission remain sample-only?</div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <p class="kicker">Slide 10 · References &amp; thank you</p>
+  <div class="grid2" style="grid-template-columns: 1.08fr .92fr; gap: 32px;">
+    <div>
+      <h2 style="margin-bottom:12px">References</h2>
+      <ul class="refs">
+        <li><strong>Swiggy MCP / Builders Club documentation</strong> — live-mode integration surface and cart limits.</li>
+        <li><strong>g3vind/swiggy-clone</strong> — GitHub UI/IA reference:<br /><span class="muted">https://github.com/g3vind/swiggy-clone</span></li>
+        <li><strong>Dribbble food-ordering patterns</strong> — visual inspiration:<br /><span class="muted">https://dribbble.com/tags/food-ordering</span></li>
+        <li><strong>ReactBits</strong> — motion inspiration only; prototype uses local CSS animation:<br /><span class="muted">https://reactbits.dev/</span></li>
+        <li><strong>Synthetic dataset:</strong> <code>data/survey-responses.synthetic.csv</code> — 65 simulated rows. <strong>Not field evidence.</strong></li>
+        <li><strong>Two anonymised hostel-student interviews</strong> — separate qualitative inputs.</li>
+        <li><strong>Food photography:</strong> local sample images with credits in <code>assets/food/CREDITS.md</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <h3>Repo &amp; sample demo</h3>
+        <p class="small muted" style="margin-bottom:8px">GitHub URL: <strong>[GitHub URL]</strong></p>
+        <p class="small muted" style="margin-bottom:8px">Live sample: <strong>[Vercel / Netlify / Pages URL]</strong></p>
+        <p class="small muted" style="margin:0">Contact: <strong>[Contact]</strong></p>
+      </div>
+      <div class="thanks">
+        <h2>Thank you.</h2>
+        <p>Feedback welcome on the problem framing and the pilot design.</p>
+      </div>
+      <p class="small muted" style="margin-top:12px">Evidence caveat repeated: 65 synthetic responses are directional only; the two interviews are separate qualitative inputs.</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

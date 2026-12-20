@@ -74,7 +74,7 @@ Open **http://localhost:8787**. The bridge prints the URL, MCP host and OAuth ca
 | `MCP_MAX_QUOTE_ITEMS` | `5` | Maximum allowed line items in a quote request (UI candidates use at most 3). |
 | `MCP_MAX_COUPONS` | `12` | Maximum coupons applied while searching for the best live total. |
 | `MCP_MENU_CONCURRENCY` | `3` | Parallel menu requests while building the catalog. |
-| `MCP_CATALOG_TTL_MS` | `300000` | Catalog/restaurant cache lifetime per selected address/category. |
+| `MCP_CATALOG_TTL_MS` | `300000` | Catalog/restaurant cache lifetime per selected address/category/query. |
 | `SWIGGY_HTTP_TIMEOUT_MS` / `SWIGGY_TOOL_TIMEOUT_MS` | `20000` / `25000` | Per-request timeouts. |
 
 PowerShell staging example:
@@ -159,7 +159,7 @@ All routes are on `http://localhost:8787`. POST routes require `Content-Type: ap
 | `GET /api/status` | `{ok, liveBridge, authenticated, connected?, authStartUrl, mcpHost, serverPath, cartCap, selectedAddressId, orderPlacement:"simulated", toolNames?, missingTools?, error?}`. |
 | `GET /api/addresses` | Saved addresses with labels/address lines only; no phone numbers. |
 | `POST /api/address/select` | Body `{addressId}`. Must be called explicitly; selecting an address resets caches and any cart-consent state in the browser. |
-| `GET /api/catalog?category=all\|rice\|rolls\|snacks\|sweets\|beverages` | Capped, cached catalog of open restaurants and safe orderable items for the selected address. Includes `category`, `warnings` and `omissions`. |
+| `GET /api/catalog?category=all\|rice\|rolls\|snacks\|sweets\|beverages&query=<text>` | Capped, cached catalog of open restaurants and safe orderable items for the selected address. When `query` is present, the bridge sends it to `search_restaurants` as a single query and caches it separately from category searches. Includes `category`, `query`, `queriesUsed`, `warnings` and `omissions`. |
 | `GET /api/cart` | Current live cart summary: `{itemCount, restaurantName, toPay, hasItems}`. |
 | `POST /api/quote` | Body `{restaurantId, itemIds, confirmReplaceCart?}`. Runs the guarded quote flow; returns `{ok, quote}` or a structured error. |
 | `POST /api/logout` | Clears the bridge's in-memory tokens, selected address, caches and MCP session. |
@@ -191,7 +191,7 @@ The browser calls this route for at most **8** ordered candidates per search and
 
 ## Live mode limits (intentional)
 
-- **Capped, not exhaustive:** catalog covers at most `MCP_MAX_RESTAURANTS` (default 6) open restaurants via a few category search queries; each menu is normalized to safe, no-variant, in-stock, priced, known-diet items; candidates use at most 3 items per meal and at most 8 quote attempts. Large menus or restaurants requiring variants/add-ons are skipped. Searching real names uses conservative keyword buckets (`search_menu` is used as a helper when available).
+- **Capped, not exhaustive:** catalog covers at most `MCP_MAX_RESTAURANTS` (default 6) open restaurants via a few category search queries, or one user query when `query` is supplied; each menu is normalized to safe, no-variant, in-stock, priced, known-diet items; candidates use at most 3 items per meal and at most 8 quote attempts. Large menus or restaurants requiring variants/add-ons are skipped. Searching real names uses conservative keyword buckets (`search_menu` is used as a helper when available). Free-text search from the UI is forwarded as-is to `search_restaurants`, so live search is limited by what that tool returns and is not a full Swiggy autocomplete.
 - **Live cart side effects:** every quote attempt writes test items to the selected real Swiggy cart. Nothing is ordered or paid, but the cart is modified. The cart cap is Rs 1,000 for Swiggy Builders Club access; larger live budgets are rejected in the UI.
 - **No live add-on suggestions:** the sample mode's free-delivery add-on feature is sample-only. Live mode suggests no add-ons.
 - **No order placement:** there is no `place_food_order` or payment wiring; confirmation is a simulation. Real ordering is deliberately out of scope and would require a separate product/security review and explicit user approval.
@@ -206,8 +206,8 @@ The browser calls this route for at most **8** ordered candidates per search and
 
 ```bash
 cd mcp-bridge
-npm test          # 33 mock-based tests: OAuth, API/domain, tool allowlist, server, smoke script, UI helpers
-npm run test:all  # the above + the 9 original sample-mode tests
+npm test          # 34 mock-based tests: OAuth, API/domain, tool allowlist, server, smoke script, UI helpers
+npm run test:all  # the above + the 13 sample-mode tests
 ```
 
 All tests run against local mock OAuth/MCP objects and temporary localhost servers; no Swiggy account or network call to Swiggy is needed.

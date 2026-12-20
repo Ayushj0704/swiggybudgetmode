@@ -1,0 +1,66 @@
+response_id,is_synthetic,abandon_after_final_bill,decision_time_bucket,reduces_delivery_charges,uses_coupons,chooses_cheaper_restaurant,budget_mode_acceptance,note
+S001,TRUE,Sometimes,5-10 min,TRUE,TRUE,TRUE,Maybe,Synthetic concept-test row; not a real respondent.
+S002,TRUE,Sometimes,2-5 min,TRUE,FALSE,FALSE,Maybe,Synthetic concept-test row; not a real respondent.
+S003,TRUE,Sometimes,5-10 min,TRUE,FALSE,TRUE,Yes,Synthetic concept-test row; not a real respondent.
+S004,TRUE,Sometimes,5-10 min,TRUE,FALSE,FALSE,Maybe,Synthetic concept-test row; not a real respondent.
+S005,TRUE,Sometimes,5-10 min,TRUE,FALSE,TRUE,Maybe,Synthetic concept-test row; not a real respondent.
+S006,TRUE,Sometimes,5-10 min,TRUE,FALSE,FALSE,No,Synthetic concept-test row; not a real respondent.
+S007,TRUE,Rarely,5-10 min,FALSE,TRUE,FALSE,Yes,Synthetic concept-test row; not a real respondent.
+S008,TRUE,Rarely,Under 2 min,TRUE,FALSE,TRUE,Maybe,Synthetic concept-test row; not a real respondent.
+S009,TRUE,Definitely,5-10 min,TRUE,FALSE,FALSE,Maybe,Synthetic concept-test row; not a real respondent.
+S010,TRUE,Sometimes,2-5 min,TRUE,FALSE,FALSE,Maybe,Synthetic concept-test row; not a real respondent.
+S011,TRUE,Sometimes,2-5 min,FALSE,FALSE,FALSE,Maybe,Synthetic concept-test row; not a real respondent.
+S012,TRUE,Sometimes,5-10 min,FALSE,FALSE,TRUE,No,Synthetic concept-test row; not a real respondent.
+S013,TRUE,Rarely,10+ min,TRUE,TRUE,FALSE,Yes,Synthetic concept-test row; not a real respondent.
+S014,TRUE,Sometimes,10+ min,FALSE,TRUE,FALSE,Yes,Synthetic concept-test row; not a real respondent.
+S015,TRUE,Definitely,5-10 min,FALSE,FALSE,FALSE,Maybe,Synthetic concept-test row; not a real respondent.
+S016,TRUE,Sometimes,2-5 min,TRUE,FALSE,TRUE,Yes,Synthetic concept-test row; not a real respondent.
+S017,TRUE,Sometimes,10+ min,FALSE,TRUE,TRUE,Yes,Synthetic concept-test row; not a real respondent.
+S018,TRUE,Rarely,2-5 min,FALSE,TRUE,FALSE,Maybe,Synthetic concept-test row; not a real respondent.
+S019,TRUE,Never,2-5 min,TRUE,FALSE,TRUE,Maybe,Synthetic concept-test row; not a real respondent.
+S020,TRUE,Definitely,Under 2 min,TRUE,FALSE,FALSE,Yes,Synthetic concept-test row; not a real respondent.
+S021,TRUE,Never,5-10 min,FALSE,FALSE,FALSE,No,Synthetic concept-test row; not a real respondent.
+S022,TRUE,Sometimes,5-10 min,TRUE,TRUE,TRUE,Maybe,Synthetic concept-test row; not a real respondent.
+S023,TRUE,Sometimes,5-10 min,FALSE,FALSE,FALSE,No,Synthetic concept-test row; not a real respondent.
+S024,TRUE,Sometimes,2-5 min,FALSE,FALSE,FALSE,No,Synthetic concept-test row; not a real respondent.
+S025,TRUE,Sometimes,5-10 min,TRUE,FALSE,TRUE,Maybe,Synthetic concept-test row; not a real respondent.
+S026,TRUE,Sometimes,5-10 min,TRUE,TRUE,FALSE,Maybe,Synthetic concept-test row; not a real respondent.
+S027,TRUE,Definitely,Under 2 min,TRUE,FALSE,FALSE,Yes,Synthetic concept-test row; not a real respondent.
+S028,TRUE,Definitely,2-5 min,TRUE,TRUE,FALSE,No,Synthetic concept-test row; not a real respondent.
+S029,TRUE,Definitely,10+ min,FALSE,FALSE,FALSE,Maybe,Synthetic concept-test row; not a real respondent.
+S030,TRUE,Sometimes,10+ min,TRUE,FALSE,TRUE,Yes,Synthetic concept-test row; not a real respondent.
+S031,TRUE,Rarely,2-5 min,FALSE,FALSE,TRUE,No,Synthetic concept-test row; not a real respondent.
+S032,TRUE,Sometimes,10+ min,FALSE,TRUE,TRUE,No,Synthetic concept-test row; not a real respondent.
+S033,TRUE,Never,5-10 min,FALSE,TRUE,TRUE,No,Synthetic concept-test row; not a real respondent.
+S034,TRUE,Sometimes,Under 2 min,TRUE,FALSE,TRUE,No,Synthetic concept-test row; not a real respondent.
+S035,TRUE,Sometimes,2-5 min,TRUE,TRUE,TRUE,Maybe,Synthetic concept-test row; not a real respondent.
+S036,TRUE,Never,2-5 min,TRUE,FALSE,TRUE,Maybe,Synthetic concept-test row; not a real respondent.
+S037,TRUE,Never,2-5 min,TRUE,TRUE,FALSE,Yes,Synthetic concept-test row; not a real respondent.
+S038,TRUE,Never,2-5 min,TRUE,FALSE,TRUE,Maybe,Synthetic concept-test row; not a real respondent.
+S039,TRUE,Never,5-10 min,TRUE,TRUE,TRUE,Maybe,Synthetic concept-test row; not a real respondent.
+S040,TRUE,Definitely,10+ min,FALSE,FALSE,TRUE,Yes,Synthetic concept-test row; not a real respondent.
+S041,TRUE,Rarely,2-5 min,TRUE,FALSE,FALSE,Maybe,Synthetic concept-test row; not a real respondent.
+S042,TRUE,Sometimes,Under 2 min,TRUE,FALSE,FALSE,Yes,Synthetic concept-test row; not a real respondent.
+S043,TRUE,Sometimes,2-5 min,TRUE,FALSE,FALSE,Yes,Synthetic concept-test row; not a real respondent.
+S044,TRUE,Rarely,Under 2 min,TRUE,FALSE,FALSE,Maybe,Synthetic concept-test row; not a real respondent.
+S045,TRUE,Rarely,2-5 min,FALSE,FALSE,FALSE,Maybe,Synthetic concept-test row; not a real respondent.
+S046,TRUE,Sometimes,2-5 min,TRUE,FALSE,FALSE,Yes,Synthetic concept-test row; not a real respondent.
+S047,TRUE,Definitely,5-10 min,TRUE,TRUE,TRUE,Yes,Synthetic concept-test row; not a real respondent.
+S048,TRUE,Rarely,2-5 min,TRUE,TRUE,TRUE,Maybe,Synthetic concept-test row; not a real respondent.
+S049,TRUE,Definitely,5-10 min,FALSE,FALSE,FALSE,Yes,Synthetic concept-test row; not a real respondent.
+S050,TRUE,Sometimes,Under 2 min,FALSE,TRUE,FALSE,Maybe,Synthetic concept-test row; not a real respondent.
+S051,TRUE,Sometimes,10+ min,FALSE,FALSE,TRUE,Maybe,Synthetic concept-test row; not a real respondent.
+S052,TRUE,Sometimes,10+ min,FALSE,FALSE,FALSE,No,Synthetic concept-test row; not a real respondent.
+S053,TRUE,Sometimes,Under 2 min,TRUE,FALSE,FALSE,Maybe,Synthetic concept-test row; not a real respondent.
+S054,TRUE,Definitely,5-10 min,TRUE,TRUE,TRUE,Maybe,Synthetic concept-test row; not a real respondent.
+S055,TRUE,Rarely,10+ min,FALSE,FALSE,TRUE,Maybe,Synthetic concept-test row; not a real respondent.
+S056,TRUE,Sometimes,2-5 min,TRUE,TRUE,FALSE,Maybe,Synthetic concept-test row; not a real respondent.
+S057,TRUE,Definitely,5-10 min,FALSE,TRUE,FALSE,Maybe,Synthetic concept-test row; not a real respondent.
+S058,TRUE,Sometimes,5-10 min,FALSE,FALSE,FALSE,No,Synthetic concept-test row; not a real respondent.
+S059,TRUE,Sometimes,5-10 min,TRUE,TRUE,TRUE,Maybe,Synthetic concept-test row; not a real respondent.
+S060,TRUE,Never,5-10 min,FALSE,FALSE,FALSE,Maybe,Synthetic concept-test row; not a real respondent.
+S061,TRUE,Rarely,2-5 min,TRUE,FALSE,TRUE,Yes,Synthetic concept-test row; not a real respondent.
+S062,TRUE,Sometimes,2-5 min,TRUE,TRUE,FALSE,No,Synthetic concept-test row; not a real respondent.
+S063,TRUE,Rarely,10+ min,TRUE,FALSE,TRUE,Maybe,Synthetic concept-test row; not a real respondent.
+S064,TRUE,Sometimes,5-10 min,FALSE,TRUE,FALSE,Maybe,Synthetic concept-test row; not a real respondent.
+S065,TRUE,Definitely,2-5 min,FALSE,FALSE,TRUE,No,Synthetic concept-test row; not a real respondent.
