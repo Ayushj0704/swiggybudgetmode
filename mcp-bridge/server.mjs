@@ -297,7 +297,8 @@ export async function startServer(overrides = {}) {
       }
       if (pathname === "/api/catalog" && req.method === "GET") {
         const category = url.searchParams.get("category") || "all";
-        sendJson(res, 200, await api.getCatalog({ category }));
+        const query = url.searchParams.get("query") || "";
+        sendJson(res, 200, await api.getCatalog({ category, query }));
         return;
       }
       if (pathname === "/api/cart" && req.method === "GET") {

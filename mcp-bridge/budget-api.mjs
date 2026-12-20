@@ -459,19 +459,20 @@ export class BudgetApi {
     return restaurant ? { restaurant, stats } : null;
   }
 
-  async getCatalog({ category = "all" } = {}) {
+  async getCatalog({ category = "all", query = "" } = {}) {
     const chosenCategory = String(category || "all");
     if (!CATEGORIES.includes(chosenCategory)) {
       throw new ApiError("INVALID_CATEGORY", "Unknown craving category.", 400);
     }
+    const chosenQuery = String(query == null ? "" : query).replace(/\s+/g, " ").trim().slice(0, 80);
     const addressId = this._requireAddress();
-    const cacheKey = `${addressId}|${chosenCategory}`;
+    const cacheKey = `${addressId}|${chosenCategory}|${chosenQuery.toLowerCase()}`;
     const cached = this.catalogCache.get(cacheKey);
     if (cached && Date.now() - cached.fetchedAt < this.config.catalogTtlMs) {
       return { ...cached.value, cached: true };
     }
 
-    const queries = CATEGORY_QUERIES[chosenCategory];
+    const queries = chosenQuery ? [chosenQuery] : CATEGORY_QUERIES[chosenCategory];
     const lists = [];
     const warnings = [];
     let lastSearchError = null;
@@ -530,6 +531,7 @@ export class BudgetApi {
       ok: true,
       live: true,
       category: chosenCategory,
+      query: chosenQuery,
       fetchedAt: new Date().toISOString(),
       queriesUsed: queries,
       restaurants,

@@ -23,6 +23,15 @@
 
   var DATA_URL = "data/restaurants.json";
 
+  var CATEGORY_NAMES = {
+    all: "Anything",
+    rice: "Rice",
+    rolls: "Rolls",
+    snacks: "Snacks",
+    sweets: "Sweets",
+    beverages: "Beverages"
+  };
+
   /*
    * Offline mirror of data/restaurants.json.
    * Browsers refuse to fetch local JSON when index.html is opened directly
@@ -445,7 +454,7 @@
 
   /**
    * Search restaurants in the simulated dataset.
-   * Optional filters: { category, diet, restaurantId }. "all" or omitted = no filter.
+   * Optional filters: { category, diet, restaurantId, query }. "all" or omitted = no filter.
    * Returns restaurant objects (with their items).
    */
   async function searchRestaurants(filters) {
@@ -453,9 +462,18 @@
     var f = filters || {};
     var data = await loadData();
     var out = [];
+    var query = String(f.query == null ? "" : f.query).toLowerCase().replace(/\s+/g, " ").trim();
     for (var i = 0; i < data.restaurants.length; i++) {
       var r = data.restaurants[i];
       if (f.restaurantId && r.id !== f.restaurantId) continue;
+      if (query) {
+        var hay = [r.name]
+          .concat(Array.isArray(r.categories) ? r.categories.map(function (c) { return c + " " + (CATEGORY_NAMES[c] || ""); }) : [])
+          .concat(r.items.map(function (it) { return it.name + " " + it.category + " " + (CATEGORY_NAMES[it.category] || ""); }))
+          .join(" ")
+          .toLowerCase();
+        if (!query.split(" ").every(function (token) { return hay.indexOf(token) !== -1; })) continue;
+      }
       if (
         f.category && f.category !== "all" &&
         !r.items.some(function (it) { return it.category === f.category; })
@@ -467,6 +485,54 @@
       out.push(clone(r));
     }
     return out;
+  }
+
+  /**
+   * Lightweight search suggestions from the sample dataset.
+   * Returns [{ type, label, value }] ordered by prefix match, then alphabetically.
+   */
+  async function getSearchSuggestions(query, limit) {
+    var q = String(query == null ? "" : query).toLowerCase().replace(/\s+/g, " ").trim();
+    if (!q) return [];
+    var max = Number.isInteger(limit) && limit > 0 ? limit : 6;
+    var data = await loadData();
+    var seen = {};
+    var out = [];
+
+    function add(type, label) {
+      var clean = String(label || "").trim();
+      if (!clean) return;
+      var key = type + "|" + clean.toLowerCase();
+      if (seen[key]) return;
+      seen[key] = true;
+      out.push({ type: type, label: clean, value: clean });
+    }
+
+    for (var i = 0; i < data.restaurants.length; i++) {
+      var r = data.restaurants[i];
+      add("Restaurant", r.name);
+      (r.categories || []).forEach(function (c) {
+        add("Craving", CATEGORY_NAMES[c] || c);
+      });
+      r.items.forEach(function (it) {
+        add("Dish", it.name);
+        add("Craving", CATEGORY_NAMES[it.category] || it.category);
+      });
+    }
+
+    var tokens = q.split(" ");
+    var matches = out.filter(function (item) {
+      var hay = (item.label + " " + item.type).toLowerCase();
+      return tokens.every(function (token) { return hay.indexOf(token) !== -1; });
+    });
+    matches.sort(function (a, b) {
+      var aLabel = a.label.toLowerCase();
+      var bLabel = b.label.toLowerCase();
+      var aPrefix = aLabel.indexOf(q) === 0 ? 0 : 1;
+      var bPrefix = bLabel.indexOf(q) === 0 ? 0 : 1;
+      return aPrefix - bPrefix || aLabel.localeCompare(bLabel) || a.type.localeCompare(b.type);
+    });
+    return matches.slice(0, max);
   }
 
   /**
@@ -729,11 +795,10 @@
   async function getLiveCatalog(params) {
     var p = params || {};
     var category = p.category || "all";
-    return liveFetch(
-      "/api/catalog?category=" + encodeURIComponent(category),
-      { method: "GET" },
-      90000
-    );
+    var query = String(p.query == null ? "" : p.query).trim();
+    var url = "/api/catalog?category=" + encodeURIComponent(category);
+    if (query) url += "&query=" + encodeURIComponent(query);
+    return liveFetch(url, { method: "GET" }, 90000);
   }
 
   async function getLiveCartSummary() {
@@ -763,6 +828,7 @@
 
   return {
     searchRestaurants: searchRestaurants,
+    getSearchSuggestions: getSearchSuggestions,
     getMenu: getMenu,
     applyCoupon: applyCoupon,
     getBill: getBill,

@@ -421,6 +421,31 @@ test("addresses are loaded without phone numbers and must be selected explicitly
   assert.deepEqual(searchNames, ["biryani", "rice"]);
 });
 
+test("free-text query is forwarded once and cached separately from category searches", async () => {
+  const { api, mcp } = makeApi();
+  await api.getAddresses();
+  await api.selectAddress("addr-1");
+
+  const first = await api.getCatalog({ category: "all", query: "  biryani  " });
+  assert.equal(first.cached, false);
+  assert.equal(first.query, "biryani");
+  assert.deepEqual(first.queriesUsed, ["biryani"]);
+  assert.equal(first.restaurants.length, 1);
+  assert.equal(first.restaurants[0].id, "rest-1");
+  const searchNames = mcp.calls
+    .filter((call) => call.name === "search_restaurants")
+    .map((call) => call.args.query);
+  assert.deepEqual(searchNames, ["biryani"]);
+
+  const again = await api.getCatalog({ category: "all", query: "biryani" });
+  assert.equal(again.cached, true);
+  assert.equal(mcp.calls.filter((call) => call.name === "search_restaurants").length, 1);
+
+  const rolls = await api.getCatalog({ category: "all", query: "rolls" });
+  assert.equal(rolls.cached, false);
+  assert.equal(rolls.restaurants[0].id, "rest-2");
+});
+
 test("catalog caches per category/address and returns no closed restaurants", async () => {
   const { api, mcp } = makeApi();
   await api.getAddresses();

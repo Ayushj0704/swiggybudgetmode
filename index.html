@@ -21,6 +21,14 @@
         <span class="demo-tag" id="demo-tag" role="status">Demo uses sample data</span>
       </div>
 
+      <div class="location-row">
+        <span class="location-pin" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        </span>
+        <span class="location-copy"><span class="location-label">Delivering to</span><strong id="location-name">Hostel Road</strong></span>
+        <span class="location-badge" id="location-badge">Sample</span>
+      </div>
+
       <nav class="stepper" aria-label="Prototype steps">
         <ol>
           <li><span class="step-num">1</span><span class="step-label">Budget</span></li>
@@ -65,7 +73,7 @@
         <div class="budget-options">
           <button type="button" class="budget-card budget-card-warm" data-budget="150">
             <span class="budget-card-top">
-              <span class="budget-amount">Rs 150</span>
+              <span class="budget-amount">₹150</span>
               <span class="budget-arrow" aria-hidden="true">→</span>
             </span>
             <span class="budget-caption">Everyday meals</span>
@@ -73,7 +81,7 @@
           </button>
           <button type="button" class="budget-card budget-card-cool" data-budget="200">
             <span class="budget-card-top">
-              <span class="budget-amount">Rs 200</span>
+              <span class="budget-amount">₹200</span>
               <span class="budget-arrow" aria-hidden="true">→</span>
             </span>
             <span class="budget-caption">A little more room</span>
@@ -82,7 +90,7 @@
         </div>
 
         <form id="custom-budget-form" class="custom-budget" novalidate>
-          <label for="custom-budget">Or enter your own budget (Rs)</label>
+          <label for="custom-budget">Or enter your own budget (₹)</label>
           <div class="custom-row">
             <input id="custom-budget" name="custom-budget" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 120" autocomplete="off" />
             <button type="submit" class="btn btn-secondary">Use budget</button>
@@ -101,7 +109,20 @@
           <button type="button" class="link-btn" data-go="budget">Change budget</button>
         </div>
         <h2 id="craving-title">What are you craving?</h2>
-        <p class="lede">Pick a craving (or anything) and a diet. We'll build meals only from this sample menu.</p>
+        <p class="lede">Search a dish or restaurant, or pick a craving. We'll build meals only from this sample menu.</p>
+
+        <form class="craving-search" id="craving-search-form" role="search">
+          <label class="sr-only" for="craving-search">Search dishes, restaurants or cravings</label>
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+            </span>
+            <input id="craving-search" name="craving-search" type="search" placeholder="Search dish, restaurant or craving" autocomplete="off" aria-autocomplete="list" aria-controls="craving-suggestions" aria-expanded="false" />
+            <button type="button" class="search-clear" id="craving-search-clear" aria-label="Clear search" hidden>×</button>
+          </div>
+          <div id="craving-suggestions" class="search-suggestions" role="listbox" hidden></div>
+          <p class="search-hint" id="craving-search-hint">Try “paneer”, “biryani”, “rolls” or a restaurant name.</p>
+        </form>
 
         <fieldset class="chooser">
           <legend>Craving</legend>
@@ -124,7 +145,13 @@
           </div>
         </fieldset>
 
-        <button type="button" class="btn btn-primary btn-block" id="show-meals-btn">Show meals that fit</button>
+        <div class="craving-actions">
+          <div class="craving-actions-copy">
+            <span id="craving-budget-summary">Budget not set</span>
+            <span id="craving-filter-summary">Anything · Any diet</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="show-meals-btn">Show meals that fit</button>
+        </div>
         <p class="fineprint">Veg keeps the whole meal veg. Non-veg requires at least one non-veg item. Prices and coupons are simulated.</p>
       </section>
 
@@ -136,6 +163,7 @@
         </div>
         <h2 id="results-title">Meals that fit</h2>
         <p class="lede" id="results-lede">Final bill includes items, delivery fee, platform fee, GST and the best valid coupon. Closest to your budget comes first.</p>
+        <p class="budget-explain">“₹1 left” means the final payable is ₹1 below your budget — it is not a discount.</p>
 
         <div id="results-content" aria-live="polite"></div>
 

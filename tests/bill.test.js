@@ -199,6 +199,68 @@ test("no-results case returns the nearest working budget", async () => {
 });
 
 // ---------------------------------------------------------------------------
+// Craving search
+// ---------------------------------------------------------------------------
+
+test("search matches dish names, restaurant names and categories", async () => {
+  const paneer = await budget.findMeals({ budget: 500, query: "paneer", limit: 500 });
+  assert.ok(paneer.results.length > 0);
+  assert.equal(paneer.query, "paneer");
+  assert.ok(
+    paneer.results.every((meal) =>
+      meal.items.some((item) => item.name.toLowerCase().includes("paneer"))
+    )
+  );
+
+  const anna = await budget.findMeals({ budget: 500, query: "  ANNA  ", limit: 500 });
+  assert.ok(anna.results.length > 0);
+  assert.equal(anna.query, "anna");
+  assert.ok(
+    anna.results.every((meal) => meal.restaurant.name.toLowerCase().includes("anna"))
+  );
+
+  const rolls = await budget.findMeals({ budget: 500, query: "ROLLS", limit: 500 });
+  assert.ok(rolls.results.length > 0);
+  assert.ok(
+    rolls.results.every((meal) =>
+      meal.items.some((item) => item.category === "rolls")
+    )
+  );
+});
+
+test("search combines with category and diet filters", async () => {
+  const result = await budget.findMeals({
+    budget: 500,
+    category: "rolls",
+    diet: "veg",
+    query: "paneer",
+    limit: 500
+  });
+  assert.ok(result.results.length > 0);
+  assert.ok(
+    result.results.every(
+      (meal) =>
+        meal.items.some((item) => item.name.toLowerCase().includes("paneer")) &&
+        meal.items.every((item) => item.diet === "veg")
+    )
+  );
+});
+
+test("search with no match returns no results and no misleading budget", async () => {
+  const result = await budget.findMeals({ budget: 500, query: "zzzz-not-a-dish" });
+  assert.equal(result.results.length, 0);
+  assert.equal(result.nearestWorkingBudget, null);
+  assert.equal(result.query, "zzzz-not-a-dish");
+});
+
+test("search suggestions come from the sample dataset", async () => {
+  const suggestions = await adapter.getSearchSuggestions("pan", 5);
+  assert.ok(suggestions.length > 0);
+  assert.ok(suggestions.some((item) => /paneer/i.test(item.label)));
+  assert.ok(suggestions.every((item) => item.type && item.label && item.value));
+});
+
+// ---------------------------------------------------------------------------
 // Add-on suggestion
 // ---------------------------------------------------------------------------
 

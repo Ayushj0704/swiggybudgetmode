@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+mcp-bridge/node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and local tooling
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+tmp/
+.cache/
+
+# Local screenshots and test output
+test-results/
+playwright-report/

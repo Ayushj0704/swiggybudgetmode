@@ -61,10 +61,10 @@ function makeFakes() {
       if (state.authError) throw state.authError;
       return { selectedAddressId: id, address: { id, label: "Hostel", addressLine: "12 Road" } };
     },
-    async getCatalog({ category }) {
-      calls.push(["getCatalog", category]);
+    async getCatalog({ category, query = "" }) {
+      calls.push(["getCatalog", category, query]);
       if (state.error) throw state.error;
-      return { ok: true, live: true, category, restaurants: [] };
+      return { ok: true, live: true, category, query, restaurants: [] };
     },
     async getCartSummary() {
       return { itemCount: 0, restaurantName: null, toPay: 0, hasItems: false };
@@ -208,8 +208,10 @@ test("bridge exposes API routes and requires the local client header + same orig
     assert.equal(selected.status, 200);
     assert.equal((await selected.json()).selectedAddressId, "addr-1");
 
-    const catalog = await fetch(base + "/api/catalog?category=rice");
-    assert.equal((await catalog.json()).category, "rice");
+    const catalog = await fetch(base + "/api/catalog?category=rice&query=paneer");
+    const catalogJson = await catalog.json();
+    assert.equal(catalogJson.category, "rice");
+    assert.equal(catalogJson.query, "paneer");
     const cart = await (await fetch(base + "/api/cart")).json();
     assert.equal(cart.itemCount, 0);
 

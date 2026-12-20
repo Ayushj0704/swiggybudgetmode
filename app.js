@@ -77,6 +77,45 @@
     return matchesCategory(items, category) && matchesDiet(items, diet);
   }
 
+  function normalizeQuery(value) {
+    return String(value == null ? "" : value)
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function searchableText(value) {
+    if (value == null) return "";
+    if (Array.isArray(value)) return value.map(searchableText).join(" ");
+    return String(value).toLowerCase();
+  }
+
+  /**
+   * Free-text search across a meal: restaurant name, restaurant categories,
+   * dish names and dish categories. Every whitespace-separated token must
+   * match somewhere, so "paneer roll" works without requiring an exact phrase.
+   */
+  function matchesMealQuery(meal, query) {
+    var q = normalizeQuery(query);
+    if (!q) return true;
+    if (!meal) return false;
+    var restaurant = meal.restaurant || {};
+    var parts = [
+      restaurant.name,
+      restaurant.areaName,
+      restaurant.cuisines
+    ];
+    (Array.isArray(meal.items) ? meal.items : []).forEach(function (item) {
+      parts.push(item && item.name);
+      parts.push(item && item.category);
+      parts.push(item && CATEGORY_LABELS[item.category]);
+    });
+    var haystack = searchableText(parts);
+    return q.split(" ").every(function (token) {
+      return haystack.indexOf(token) !== -1;
+    });
+  }
+
   /**
    * Ranking for meals that already fit the budget:
    *   1. closest to budget first  (largest final bill <= budget)
@@ -98,6 +137,7 @@
     var o = options || {};
     var category = o.category || "all";
     var diet = o.diet || "all";
+    var query = normalizeQuery(o.query);
 
     var restaurants = await adapter.searchRestaurants();
     var meals = [];
@@ -110,6 +150,7 @@
       for (var j = 0; j < combos.length; j++) {
         var items = combos[j];
         if (!matchesFilters(items, category, diet)) continue;
+        if (query && !matchesMealQuery({ restaurant: menu, items: items }, query)) continue;
 
         var itemIds = items.map(function (it) { return it.id; });
         var itemTotal = items.reduce(function (sum, it) { return sum + it.price; }, 0);
@@ -153,7 +194,7 @@
     }
     var limit = Number.isInteger(o.limit) && o.limit > 0 ? o.limit : MAX_RESULTS;
 
-    var all = await getAllMealOptions({ category: o.category, diet: o.diet });
+    var all = await getAllMealOptions({ category: o.category, diet: o.diet, query: o.query });
     var sorted = all.slice().sort(compareMeals);
     var fitting = sorted.filter(function (meal) { return meal.final <= budget; });
     var results = fitting.slice(0, limit);
@@ -170,6 +211,7 @@
       budget: budget,
       category: o.category || "all",
       diet: o.diet || "all",
+      query: normalizeQuery(o.query),
       results: results,
       totalFitting: fitting.length,
       totalConsidered: all.length,
@@ -178,7 +220,7 @@
   }
 
   /**
-   * Suggest one cheap add-on when a meal is within Rs 30 BELOW the
+   * Suggest one cheap add-on when a meal is within ₹30 BELOW the
    * restaurant's free-delivery minimum. The candidate must:
    *   - not already be in the meal
    *   - bring the item total up to the free-delivery minimum
@@ -262,6 +304,7 @@
     if (!isFinite(budget)) return [];
     var category = o.category || "all";
     var diet = o.diet || "all";
+    var query = normalizeQuery(o.query);
     var maxItems = o.maxItems > 0 ? Math.floor(o.maxItems) : LIVE_MAX_ITEMS;
     var poolSize = o.poolSize > 0 ? Math.floor(o.poolSize) : LIVE_POOL_SIZE;
     var targetPool = o.targetPool > 0 ? Math.floor(o.targetPool) : LIVE_TARGET_POOL;
@@ -326,7 +369,10 @@
           var nextTotal = total + item.price;
           if (nextTotal > maxTotal) break;
           current.push(item);
-          if (matchesFilters(current, category, diet)) {
+          if (
+            matchesFilters(current, category, diet) &&
+            (!query || matchesMealQuery({ restaurant: snippet, items: current }, query))
+          ) {
             var itemIds = current.map(function (it) { return it.id; });
             candidates.push({
               key: snippet.id + "|" + itemIds.join("+"),
@@ -387,18 +433,20 @@
     var liveAdapter = o.adapter || adapter;
     var category = o.category || "all";
     var diet = o.diet || "all";
+    var query = normalizeQuery(o.query);
     var limit = Number.isInteger(o.limit) && o.limit > 0 ? o.limit : MAX_RESULTS;
     var maxCandidates =
       Number.isInteger(o.maxCandidates) && o.maxCandidates > 0
         ? o.maxCandidates
         : LIVE_MAX_QUOTE_ATTEMPTS;
 
-    var catalog = await liveAdapter.getLiveCatalog({ category: category });
+    var catalog = await liveAdapter.getLiveCatalog({ category: category, query: query });
     var restaurants = catalog && Array.isArray(catalog.restaurants) ? catalog.restaurants : [];
     var candidates = buildLiveCandidates(restaurants, {
       budget: budget,
       category: category,
       diet: diet,
+      query: query,
       margin: o.margin
     });
     var ordered = orderLiveCandidates(candidates, budget);
@@ -461,6 +509,7 @@
       budget: budget,
       category: category,
       diet: diet,
+      query: query,
       results: results,
       totalFitting: fitting.length,
       totalConsidered: candidates.length,
@@ -492,7 +541,21 @@
 
   function formatRs(amount) {
     var n = Math.round(Number(amount));
-    return "Rs " + n.toLocaleString("en-IN");
+    return "₹" + n.toLocaleString("en-IN");
+  }
+
+  function budgetHeadroomText(final, budget) {
+    var diff = Math.round(Number(budget) - Number(final));
+    if (diff === 0) return "Exactly at your " + formatRs(budget) + " budget";
+    if (diff > 0) return formatRs(diff) + " left in your " + formatRs(budget) + " budget";
+    return formatRs(Math.abs(diff)) + " over your " + formatRs(budget) + " budget";
+  }
+
+  function budgetHeadroomShort(final, budget) {
+    var diff = Math.round(Number(budget) - Number(final));
+    if (diff === 0) return "Exactly at budget";
+    if (diff > 0) return formatRs(diff) + " left";
+    return formatRs(Math.abs(diff)) + " over";
   }
 
   function categoryLabel(category) {
@@ -519,6 +582,76 @@
   function restaurantAvatarHTML(name) {
     var initial = String(name || "?").trim().charAt(0).toUpperCase() || "?";
     return '<span class="restaurant-avatar" aria-hidden="true">' + esc(initial) + "</span>";
+  }
+
+  var RESTAURANT_IMAGES = {
+    "annas-tiffin-room": "assets/food/thali.jpg",
+    "roll-junction": "assets/food/rolls.jpg",
+    "evening-chaat-corner": "assets/food/snacks.jpg",
+    "mithai-and-more": "assets/food/sweets.jpg",
+    "campus-chai-point": "assets/food/beverages.jpg",
+    "grill-and-rice-bowl": "assets/food/biryani.jpg"
+  };
+
+  var CATEGORY_IMAGES = {
+    rice: "assets/food/biryani.jpg",
+    rolls: "assets/food/rolls.jpg",
+    snacks: "assets/food/snacks.jpg",
+    sweets: "assets/food/sweets.jpg",
+    beverages: "assets/food/beverages.jpg",
+    other: "assets/food/thali.jpg"
+  };
+
+  function seedNumber(value) {
+    var text = String(value || "budget-mode");
+    var n = 0;
+    for (var i = 0; i < text.length; i++) n = (n * 31 + text.charCodeAt(i)) % 997;
+    return n;
+  }
+
+  function restaurantImageSrc(meal) {
+    var restaurant = (meal && meal.restaurant) || {};
+    if (restaurant.id && RESTAURANT_IMAGES[restaurant.id]) return RESTAURANT_IMAGES[restaurant.id];
+    var items = Array.isArray(meal && meal.items) ? meal.items : [];
+    var first = items[0] || {};
+    return CATEGORY_IMAGES[first.category] || CATEGORY_IMAGES.other;
+  }
+
+  function restaurantRating(restaurant) {
+    if (restaurant && typeof restaurant.avgRating === "number" && isFinite(restaurant.avgRating)) {
+      return restaurant.avgRating.toFixed(1);
+    }
+    return (4.1 + (seedNumber(restaurant && restaurant.id) % 5) / 10).toFixed(1);
+  }
+
+  function restaurantDeliveryTime(restaurant) {
+    if (restaurant && typeof restaurant.deliveryTimeMinutes === "number" && isFinite(restaurant.deliveryTimeMinutes)) {
+      return Math.round(restaurant.deliveryTimeMinutes) + " min";
+    }
+    return 22 + (seedNumber(restaurant && restaurant.id) % 10) + " min";
+  }
+
+  function restaurantArea(restaurant) {
+    if (restaurant && restaurant.areaName) return restaurant.areaName;
+    return "Campus Market";
+  }
+
+  function mealPhotoHTML(meal) {
+    var restaurant = (meal && meal.restaurant) || {};
+    var discount = meal && meal.coupon && typeof meal.coupon.discount === "number"
+      ? meal.coupon.discount
+      : Number(meal && meal.discount) || 0;
+    var offer = discount > 0 ? formatRs(discount) + " OFF" : "Fits your budget";
+    return (
+      '<div class="meal-photo">' +
+        '<img src="' + esc(restaurantImageSrc(meal)) + '" alt="' + esc(restaurant.name || "Sample meal") + ' — sample food photo" loading="lazy" decoding="async" />' +
+        '<span class="offer-ribbon">' + esc(offer) + "</span>" +
+        '<span class="meal-photo-meta">' +
+          '<span class="rating-chip">★ ' + esc(restaurantRating(restaurant)) + "</span>" +
+          '<span class="time-chip">' + esc(restaurantDeliveryTime(restaurant)) + "</span>" +
+        "</span>" +
+      "</div>"
+    );
   }
 
   function itemDietMarkerHTML(item) {
@@ -568,6 +701,9 @@
       budget: null,
       category: "all",
       diet: "all",
+      query: "",
+      querySuggestions: [],
+      suggestionIndex: -1,
       results: null,
       cart: null,
       liveAvailable: false,
@@ -588,6 +724,13 @@
       categoryButtons: Array.prototype.slice.call(document.querySelectorAll("[data-category]")),
       dietButtons: Array.prototype.slice.call(document.querySelectorAll("[data-diet]")),
       cravingBudgetPill: document.getElementById("craving-budget-pill"),
+      cravingBudgetSummary: document.getElementById("craving-budget-summary"),
+      cravingFilterSummary: document.getElementById("craving-filter-summary"),
+      searchForm: document.getElementById("craving-search-form"),
+      searchInput: document.getElementById("craving-search"),
+      searchClear: document.getElementById("craving-search-clear"),
+      searchSuggestions: document.getElementById("craving-suggestions"),
+      searchHint: document.getElementById("craving-search-hint"),
       resultsContext: document.getElementById("results-context"),
       resultsTitle: document.getElementById("results-title"),
       resultsLede: document.getElementById("results-lede"),
@@ -657,6 +800,133 @@
       });
       els.cravingBudgetPill.textContent =
         state.budget == null ? "Budget not set" : "Budget: " + formatRs(state.budget);
+      if (els.cravingBudgetSummary) {
+        els.cravingBudgetSummary.textContent =
+          state.budget == null ? "Budget not set" : "Cap " + formatRs(state.budget);
+      }
+      if (els.cravingFilterSummary) {
+        var bits = [];
+        if (state.query) bits.push("“" + state.query + "”");
+        bits.push(categoryLabel(state.category));
+        bits.push(dietOptionLabel(state.diet));
+        els.cravingFilterSummary.textContent = bits.join(" · ");
+      }
+      syncSearchClear();
+    }
+
+    function syncSearchClear() {
+      if (!els.searchClear || !els.searchInput) return;
+      els.searchClear.hidden = els.searchInput.value.length === 0;
+      if (els.searchSuggestions && els.searchInput.value.length === 0) {
+        closeSuggestions();
+      }
+    }
+
+    var searchTimer = null;
+
+    function closeSuggestions() {
+      if (!els.searchSuggestions) return;
+      els.searchSuggestions.hidden = true;
+      els.searchSuggestions.innerHTML = "";
+      if (els.searchInput) els.searchInput.setAttribute("aria-expanded", "false");
+      state.querySuggestions = [];
+      state.suggestionIndex = -1;
+    }
+
+    function renderSuggestions(items) {
+      if (!els.searchSuggestions) return;
+      state.querySuggestions = Array.isArray(items) ? items : [];
+      state.suggestionIndex = -1;
+      if (state.querySuggestions.length === 0) {
+        closeSuggestions();
+        return;
+      }
+      els.searchSuggestions.innerHTML = state.querySuggestions.map(function (item, index) {
+        return (
+          '<button type="button" class="suggestion-item" role="option" data-suggestion="' +
+            esc(item.value) + '" data-suggestion-index="' + index + '">' +
+            '<span class="suggestion-type">' + esc(item.type) + "</span>" +
+            '<span class="suggestion-label">' + esc(item.label) + "</span>" +
+          "</button>"
+        );
+      }).join("");
+      els.searchSuggestions.hidden = false;
+      if (els.searchInput) els.searchInput.setAttribute("aria-expanded", "true");
+    }
+
+    async function refreshSuggestions() {
+      if (!els.searchInput) return;
+      var q = normalizeQuery(els.searchInput.value);
+      state.query = els.searchInput.value.trim();
+      syncChoosers();
+      if (!q || state.live || typeof adapter.getSearchSuggestions !== "function") {
+        closeSuggestions();
+        return;
+      }
+      try {
+        var items = await adapter.getSearchSuggestions(q, 6);
+        if (normalizeQuery(els.searchInput.value) !== q) return;
+        renderSuggestions(items);
+      } catch (err) {
+        closeSuggestions();
+      }
+    }
+
+    function scheduleSuggestions() {
+      if (searchTimer) clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () {
+        searchTimer = null;
+        refreshSuggestions();
+      }, 180);
+    }
+
+    function submitSearch() {
+      if (searchTimer) {
+        clearTimeout(searchTimer);
+        searchTimer = null;
+      }
+      state.query = els.searchInput ? els.searchInput.value.trim() : "";
+      closeSuggestions();
+      syncChoosers();
+      if (state.budget == null) {
+        setScreen("budget");
+        return;
+      }
+      runResults();
+    }
+
+    function clearSearch(options) {
+      var opts = options || {};
+      if (searchTimer) {
+        clearTimeout(searchTimer);
+        searchTimer = null;
+      }
+      if (els.searchInput) els.searchInput.value = "";
+      state.query = "";
+      closeSuggestions();
+      syncChoosers();
+      if (opts.run && state.budget != null) runResults();
+      if (opts.focus && els.searchInput) els.searchInput.focus();
+    }
+
+    function applySuggestion(value) {
+      if (!els.searchInput) return;
+      els.searchInput.value = value;
+      state.query = value;
+      closeSuggestions();
+      syncChoosers();
+      if (state.budget != null) runResults();
+      else setScreen("budget");
+    }
+
+    function moveSuggestion(delta) {
+      if (!els.searchSuggestions || els.searchSuggestions.hidden || state.querySuggestions.length === 0) return;
+      var count = state.querySuggestions.length;
+      state.suggestionIndex = (state.suggestionIndex + delta + count) % count;
+      var buttons = els.searchSuggestions.querySelectorAll(".suggestion-item");
+      buttons.forEach(function (button, index) {
+        button.classList.toggle("is-active", index === state.suggestionIndex);
+      });
     }
 
     // ----- Optional live bridge UI -------------------------------------------
@@ -664,9 +934,18 @@
     function updateModeChrome() {
       if (!els.demoTag) return;
       document.body.classList.toggle("is-live-mode", state.live === true);
+      var locName = document.getElementById("location-name");
+      var locBadge = document.getElementById("location-badge");
       if (state.live) {
         els.demoTag.textContent = "Live Swiggy data · order placement simulated";
         els.demoTag.classList.add("is-live");
+        if (locName) {
+          var selected = (state.liveAddresses || []).filter(function (address) {
+            return address.id === (state.liveStatus && state.liveStatus.selectedAddressId);
+          })[0];
+          locName.textContent = selected ? selected.label : "Saved address";
+        }
+        if (locBadge) locBadge.textContent = "Live";
         if (els.footerLead) els.footerLead.textContent = "Live Swiggy MCP demo · orders simulated.";
         if (els.footerDetail) {
           els.footerDetail.textContent =
@@ -676,6 +955,8 @@
       } else {
         els.demoTag.textContent = originalChrome.tag;
         els.demoTag.classList.remove("is-live");
+        if (locName) locName.textContent = "Hostel Road";
+        if (locBadge) locBadge.textContent = "Sample";
         if (els.footerLead) els.footerLead.textContent = originalChrome.footerLead;
         if (els.footerDetail) els.footerDetail.textContent = originalChrome.footerDetail;
         document.title = originalChrome.title;
@@ -726,7 +1007,7 @@
           : "saved delivery address selected";
         statusText = "Live Swiggy MCP active · order placement simulated";
         detail =
-          "Address: " + addressText + ". Live quotes write test items to your Swiggy cart (Builders Club cap Rs " +
+          "Address: " + addressText + ". Live quotes write test items to your Swiggy cart (Builders Club cap ₹" +
           cap + "). No order or payment is made.";
         showSample = true;
         showChangeAddress = true;
@@ -735,7 +1016,7 @@
         statusText = "Live bridge ready · using sample data";
         detail =
           "Signed in to " + (status.mcpHost || "Swiggy MCP") +
-          ". Choose Use live data to fetch real open restaurants and verify cart totals; sample mode stays active until then. Cart cap Rs " +
+          ". Choose Use live data to fetch real open restaurants and verify cart totals; sample mode stays active until then. Cart cap ₹" +
           cap + ".";
         showUse = true;
         showDisconnect = true;
@@ -934,7 +1215,7 @@
       var raw = els.customInput.value.trim();
       var amount = Number(raw);
       if (raw === "" || !isFinite(amount) || !Number.isInteger(amount) || amount < 1) {
-        els.budgetError.textContent = "Enter a whole-rupee amount of Rs 1 or more.";
+        els.budgetError.textContent = "Enter a whole-rupee amount of ₹1 or more.";
         els.budgetError.hidden = false;
         els.customInput.focus();
         return;
@@ -945,7 +1226,7 @@
           : 1000;
         if (amount > liveCap) {
           els.budgetError.textContent =
-            "Live quotes are capped at Rs " + liveCap +
+            "Live quotes are capped at ₹" + liveCap +
             " by the Swiggy Builders Club cart limit. Use sample data for larger budgets.";
           els.budgetError.hidden = false;
           els.customInput.focus();
@@ -969,6 +1250,56 @@
         state.diet = btn.dataset.diet;
         syncChoosers();
       });
+    });
+
+    if (els.searchForm) {
+      els.searchForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        submitSearch();
+      });
+    }
+
+    if (els.searchInput) {
+      els.searchInput.addEventListener("input", function () {
+        state.query = els.searchInput.value.trim();
+        syncChoosers();
+        scheduleSuggestions();
+      });
+      els.searchInput.addEventListener("focus", function () {
+        if (els.searchInput.value.trim() && !state.live) refreshSuggestions();
+      });
+      els.searchInput.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          moveSuggestion(1);
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          moveSuggestion(-1);
+        } else if (event.key === "Escape") {
+          closeSuggestions();
+        } else if (event.key === "Enter" && state.suggestionIndex >= 0 && state.querySuggestions[state.suggestionIndex]) {
+          event.preventDefault();
+          applySuggestion(state.querySuggestions[state.suggestionIndex].value);
+        }
+      });
+    }
+
+    if (els.searchClear) {
+      els.searchClear.addEventListener("click", function () {
+        clearSearch({ run: true, focus: true });
+      });
+    }
+
+    if (els.searchSuggestions) {
+      els.searchSuggestions.addEventListener("click", function (event) {
+        var button = event.target.closest("[data-suggestion]");
+        if (!button) return;
+        applySuggestion(button.dataset.suggestion);
+      });
+    }
+
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest(".craving-search")) closeSuggestions();
     });
 
     if (els.liveConnectBtn) {
@@ -1025,7 +1356,7 @@
     }
 
     els.showMealsBtn.addEventListener("click", function () {
-      runResults();
+      submitSearch();
     });
 
     document.addEventListener("click", function (event) {
@@ -1059,8 +1390,8 @@
             ", which is above this budget. Try a higher budget or different filters.</p>";
       } else if (considered === 0) {
         body =
-          "<h3>No live dishes matched these filters.</h3>" +
-          '<p class="muted">Live menus returned no orderable, no-variant items for this craving and diet, or no open restaurants were found for this address.</p>';
+          "<h3>No live dishes matched " + (result.query ? "“" + esc(result.query) + "”" : "these filters") + ".</h3>" +
+          '<p class="muted">Live menus returned no orderable, no-variant items for this search, craving and diet, or no open restaurants were found for this address.</p>';
       } else {
         body =
           "<h3>No verified live meal fits " + formatRs(result.budget) + ".</h3>" +
@@ -1076,6 +1407,9 @@
           (failures > 0
             ? '<p class="results-detail">' + failures + " live quote attempt(s) failed and were not treated as matches.</p>"
             : "") +
+          (result.query
+            ? '<div class="empty-actions"><button type="button" class="btn btn-secondary btn-small" data-action="clear-search">Clear search</button></div>'
+            : "") +
           '<p class="fineprint">Live mode checks a capped candidate list and is not exhaustive. No order was placed.</p>' +
         "</div>"
       );
@@ -1083,23 +1417,42 @@
 
     function emptyStateHTML(result) {
       if (result.live) return liveEmptyStateHTML(result);
+      var queryCopy = result.query ? ' for “' + esc(result.query) + '”' : "";
       if (result.nearestWorkingBudget != null) {
         return (
           '<div class="state-card empty-state" role="status">' +
             '<p class="eyebrow">No match</p>' +
-            "<h3>Nothing fits " + formatRs(result.budget) + ". Try " + formatRs(result.nearestWorkingBudget) + ".</h3>" +
-            '<p class="muted">That is the cheapest final bill for this craving and diet in the sample data.</p>' +
+            "<h3>Nothing fits " + formatRs(result.budget) + queryCopy + ". Try " + formatRs(result.nearestWorkingBudget) + ".</h3>" +
+            '<p class="muted">That is the cheapest final bill for this search, craving and diet in the sample data.</p>' +
             '<div class="empty-actions">' +
               '<button type="button" class="btn btn-primary" data-action="try-nearest" data-amount="' + result.nearestWorkingBudget + '">Try ' + formatRs(result.nearestWorkingBudget) + "</button>" +
+              (result.query ? '<button type="button" class="btn btn-secondary" data-action="clear-search">Clear search</button>' : "") +
             "</div>" +
           "</div>"
         );
       }
+      var heading;
+      if (result.query) {
+        heading =
+          "No meals match “" + esc(result.query) + "”" +
+          (result.category !== "all" ? " with " + esc(categoryLabel(result.category)) : "") +
+          " and " + esc(DIET_LABELS[result.diet]) + ".";
+      } else {
+        heading = "Nothing fits " + formatRs(result.budget) + " with these filters.";
+      }
       return (
         '<div class="state-card empty-state" role="status">' +
           '<p class="eyebrow">No match</p>' +
-          "<h3>Nothing fits " + formatRs(result.budget) + " with these filters.</h3>" +
-          '<p class="muted">No sample meal matches this craving and diet at any price. Try a different craving or diet.</p>' +
+          "<h3>" + heading + "</h3>" +
+          '<p class="muted">' +
+            (result.query
+              ? "Try a different dish, restaurant or craving — or clear the search."
+              : "No sample meal matches this craving and diet at any price. Try a different craving or diet.") +
+          "</p>" +
+          '<div class="empty-actions">' +
+            (result.query ? '<button type="button" class="btn btn-primary" data-action="clear-search">Clear search</button>' : "") +
+            '<button type="button" class="btn btn-secondary" data-go="craving">Change filters</button>' +
+          "</div>" +
         "</div>"
       );
     }
@@ -1132,6 +1485,7 @@
 
       return (
         '<article class="meal-card live-card spotlight-card">' +
+          mealPhotoHTML(meal) +
           '<div class="meal-card-head">' +
             '<div class="restaurant-lockup">' +
               restaurantAvatarHTML(meal.restaurant.name) +
@@ -1149,10 +1503,9 @@
               '<span class="total-label">Verified live total</span>' +
               '<strong class="final-price">' + formatRs(meal.final) + "</strong>" +
             "</div>" +
-            '<span class="under-pill">' +
-              (under === 0 ? "Right at budget" : formatRs(under) + " under budget") +
-            "</span>" +
+            '<span class="under-pill">' + esc(budgetHeadroomShort(meal.final, budget)) + "</span>" +
           "</div>" +
+          '<p class="headroom-note">' + esc(budgetHeadroomText(meal.final, budget)) + "</p>" +
           budgetMeterHTML(meal.final, budget) +
           '<p class="bill-mini">' + billMini + "</p>" +
           '<p class="live-card-note">Real Swiggy cart total via MCP. Order placement stays simulated.</p>' +
@@ -1184,12 +1537,13 @@
             "<p><strong>Within " + formatRs(gap) + " of free delivery.</strong> " +
             "Add " + esc(addOn.name) + " (" + formatRs(addOn.price) + "): final bill becomes " +
             formatRs(suggestion.newFinal) + ", still " +
-            formatRs(budget - suggestion.newFinal) + " under your " + formatRs(budget) + " budget.</p>" +
+            formatRs(budget - suggestion.newFinal) + " left in your " + formatRs(budget) + " budget.</p>" +
           "</div>";
       }
 
       return (
         '<article class="meal-card spotlight-card">' +
+          mealPhotoHTML(meal) +
           '<div class="meal-card-head">' +
             '<div class="restaurant-lockup">' +
               restaurantAvatarHTML(meal.restaurant.name) +
@@ -1209,10 +1563,9 @@
               '<span class="total-label">Final bill</span>' +
               '<strong class="final-price">' + formatRs(meal.final) + "</strong>" +
             "</div>" +
-            '<span class="under-pill">' +
-              (under === 0 ? "Right at budget" : formatRs(under) + " under budget") +
-            "</span>" +
+            '<span class="under-pill">' + esc(budgetHeadroomShort(meal.final, budget)) + "</span>" +
           "</div>" +
+          '<p class="headroom-note">' + esc(budgetHeadroomText(meal.final, budget)) + "</p>" +
           budgetMeterHTML(meal.final, budget) +
           '<p class="bill-mini">Items ' + formatRs(bill.itemTotal) +
             " + delivery " + formatRs(bill.deliveryFee) +
@@ -1237,7 +1590,9 @@
 
       els.resultsTitle.textContent = "Meals that fit " + formatRs(result.budget);
       els.resultsContext.textContent =
-        formatRs(result.budget) + " · " + categoryLabel(result.category) + " · " + DIET_LABELS[result.diet] +
+        formatRs(result.budget) +
+        (result.query ? ' · “' + result.query + '”' : "") +
+        " · " + categoryLabel(result.category) + " · " + DIET_LABELS[result.diet] +
         (result.live ? " · Live MCP" : "");
       if (els.resultsLede) {
         els.resultsLede.textContent = result.live ? LIVE_RESULTS_LEDE : SAMPLE_RESULTS_LEDE;
@@ -1286,6 +1641,7 @@
           budget: state.budget,
           category: state.category,
           diet: state.diet,
+          query: state.query,
           limit: MAX_RESULTS
         });
 
@@ -1316,7 +1672,9 @@
     function renderLiveContext() {
       els.resultsTitle.textContent = "Meals that fit " + formatRs(state.budget);
       els.resultsContext.textContent =
-        formatRs(state.budget) + " · " + categoryLabel(state.category) + " · " + DIET_LABELS[state.diet] + " · Live MCP";
+        formatRs(state.budget) +
+        (state.query ? ' · “' + state.query + '”' : "") +
+        " · " + categoryLabel(state.category) + " · " + DIET_LABELS[state.diet] + " · Live MCP";
       if (els.resultsLede) els.resultsLede.textContent = LIVE_RESULTS_LEDE;
     }
 
@@ -1410,6 +1768,7 @@
           budget: state.budget,
           category: state.category,
           diet: state.diet,
+          query: state.query,
           limit: MAX_RESULTS,
           // runLiveResults already checked the current cart. An empty cart needs
           // no replacement consent; after the first test quote it contains our
@@ -1442,7 +1801,7 @@
       if (state.budget > cap) {
         renderLiveRunError(
           "Budget above the live cart cap",
-          "Swiggy Builders Club limits a live cart to Rs " + cap + ". Lower your budget, or switch to sample data for larger budgets.",
+          "Swiggy Builders Club limits a live cart to ₹" + cap + ". Lower your budget, or switch to sample data for larger budgets.",
           false
         );
         return;
@@ -1476,6 +1835,10 @@
       }
       if (action === "live-reconnect") {
         window.location.href = "/auth/start";
+        return;
+      }
+      if (action === "clear-search") {
+        clearSearch({ run: true, focus: false });
         return;
       }
       if (action === "try-nearest") {
@@ -1582,11 +1945,7 @@
             "</dd></div>" +
             '<div class="bill-line total-line"><dt>Final total</dt><dd>' + formatRs(final) + "</dd></div>" +
           "</dl>" +
-          '<p class="budget-note">' +
-            (under === 0
-              ? "Right at your " + formatRs(budget) + " budget."
-              : formatRs(under) + " under your " + formatRs(budget) + " budget.") +
-          "</p>" +
+          '<p class="budget-note">' + esc(budgetHeadroomText(final, budget)) + ".</p>" +
           budgetMeterHTML(final, budget) +
           (couponUnavailable
             ? '<p class="fineprint">Live coupons could not be checked for this quote, so the total is shown without a verified coupon.</p>'
@@ -1650,9 +2009,7 @@
               "</dt><dd>" + (bill.discount > 0 ? "− " + formatRs(bill.discount) : formatRs(0)) + "</dd></div>" +
             '<div class="bill-line total-line"><dt>Final total</dt><dd>' + formatRs(bill.final) + "</dd></div>" +
           "</dl>" +
-          '<p class="budget-note">' +
-            (under === 0 ? "Right at your " + formatRs(budget) + " budget." : formatRs(under) + " under your " + formatRs(budget) + " budget.") +
-          "</p>" +
+          '<p class="budget-note">' + esc(budgetHeadroomText(bill.final, budget)) + ".</p>" +
           budgetMeterHTML(bill.final, budget) +
           (!bill.freeDeliveryApplied
             ? '<p class="fineprint">Delivery fee applies below ' + formatRs(bill.freeDeliveryMinimum) + " of items at this restaurant.</p>"
@@ -1690,8 +2047,7 @@
             '<div class="bill-line"><dt>Restaurant</dt><dd>' + esc(cart.restaurant.name) + "</dd></div>" +
             '<div class="bill-line"><dt>Items</dt><dd>' + itemNames + "</dd></div>" +
             '<div class="bill-line"><dt>Live total</dt><dd>' + formatRs(final) + "</dd></div>" +
-            '<div class="bill-line"><dt>Budget</dt><dd>' + formatRs(budget) + " (" +
-              (under === 0 ? "right at budget" : formatRs(under) + " under") + ")</dd></div>" +
+            '<div class="bill-line"><dt>Budget</dt><dd>' + esc(budgetHeadroomText(final, budget)) + "</dd></div>" +
             (quote.coupon
               ? '<div class="bill-line"><dt>Live coupon</dt><dd>' + esc(quote.coupon.code) + " (− " + formatRs(quote.coupon.discount) + ")</dd></div>"
               : "") +
@@ -1725,8 +2081,7 @@
             '<div class="bill-line"><dt>Restaurant</dt><dd>' + esc(cart.restaurant.name) + "</dd></div>" +
             '<div class="bill-line"><dt>Items</dt><dd>' + itemNames + "</dd></div>" +
             '<div class="bill-line"><dt>Final total</dt><dd>' + formatRs(bill.final) + "</dd></div>" +
-            '<div class="bill-line"><dt>Budget</dt><dd>' + formatRs(budget) + " (" +
-              (under === 0 ? "right at budget" : formatRs(under) + " under") + ")</dd></div>" +
+            '<div class="bill-line"><dt>Budget</dt><dd>' + esc(budgetHeadroomText(bill.final, budget)) + "</dd></div>" +
             (bill.coupon
               ? '<div class="bill-line"><dt>Coupon</dt><dd>' + esc(bill.coupon.code) + " (− " + formatRs(bill.discount) + ")</dd></div>"
               : "") +
@@ -1741,11 +2096,16 @@
       state.budget = null;
       state.category = "all";
       state.diet = "all";
+      state.query = "";
+      state.querySuggestions = [];
+      state.suggestionIndex = -1;
       state.results = null;
       state.cart = null;
       state.liveCartConsent = false;
       state.addressPanelOpen = false;
       els.customInput.value = "";
+      if (els.searchInput) els.searchInput.value = "";
+      closeSuggestions();
       els.budgetError.hidden = true;
       els.budgetError.textContent = "";
       els.resultsContent.innerHTML = "";
@@ -1793,6 +2153,8 @@
     matchesCategory: matchesCategory,
     matchesDiet: matchesDiet,
     matchesFilters: matchesFilters,
+    normalizeQuery: normalizeQuery,
+    matchesMealQuery: matchesMealQuery,
     compareMeals: compareMeals,
     getAllMealOptions: getAllMealOptions,
     findMeals: findMeals,
