@@ -1,5 +1,5 @@
 /*
- * mcpAdapter.js — the only file in this project that reads restaurant data.
+ * mcpAdapter.js - the only file in this project that reads restaurant data.
  *
  * Today it reads the local simulated dataset (data/restaurants.json).
  * In production each of the four core exported functions is the seam where

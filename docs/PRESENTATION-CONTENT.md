@@ -1,4 +1,4 @@
-# Budget Mode — presentation content pack (10 slides)
+# Budget Mode - presentation content pack (10 slides)
 
 > **Read this before presenting.** The 65-response survey in this project is a **synthetic concept-test dataset**, not a field survey of real students. Present every number as “in our synthetic concept test” and say plainly that it is directional only. The two hostel-student interviews are separate qualitative inputs and are not part of the 65.
 
@@ -8,28 +8,28 @@
 
 ---
 
-## Slide 1 — Welcome & team
+## Slide 1 - Welcome & team
 
 **Title:** Budget Mode
-**Subtitle:** Student meals that fit the final bill — not just the menu price.
+**Subtitle:** Student meals that fit the final bill - not just the menu price.
 
 **On-slide copy**
 
-- **Team:** [Team name] — [Member 1], [Member 2], [Member 3]
+- **Team:** [Team name] - [Member 1], [Member 2], [Member 3]
 - **Event:** [Event] · [Date] · [Campus]
-- **One-line pitch:** Tell us your budget. We show the meals whose **final payable** fits — after items, delivery, platform fee, GST and the best valid coupon.
+- **One-line pitch:** Tell us your budget. We show the meals whose **final payable** fits - after items, delivery, platform fee, GST and the best valid coupon.
 - **What we built:** A working five-screen mobile-first prototype with a sample-data default and an optional local Swiggy MCP test path.
 - **What we are asking for:** Feedback on the problem framing and a campus pilot conversation.
 
 **Speaker notes**
 
-> “Hi, we are [team name]. We are building Budget Mode for students who know what they can spend, but not what the final bill will be. Most food apps show item prices first. Budget Mode starts from the number that actually matters — the amount that leaves your account. In the next few minutes we will show the problem, the evidence we have, the prototype, and the pilot we want to run.”
+> “Hi, we are [team name]. We are building Budget Mode for students who know what they can spend, but not what the final bill will be. Most food apps show item prices first. Budget Mode starts from the number that actually matters - the amount that leaves your account. In the next few minutes we will show the problem, the evidence we have, the prototype, and the pilot we want to run.”
 
 **Design cue:** Warm orange accent, white background, one food photo (local sample image), team names in one line, no more than 35 words of body text.
 
 ---
 
-## Slide 2 — The problem
+## Slide 2 - The problem
 
 **Title:** The menu price is not the bill.
 
@@ -52,7 +52,7 @@
 
 ---
 
-## Slide 3 — Evidence: synthetic concept test (65 responses)
+## Slide 3 - Evidence: synthetic concept test (65 responses)
 
 **Title:** What the concept test suggests
 
@@ -73,7 +73,7 @@
 
 **Acceptance split:** Yes 17 (26.2%) · Maybe 34 (52.3%) · No 14 (21.5%).
 
-**What the data supports — and what it does not**
+**What the data supports - and what it does not**
 
 - **Supported (directionally):** price pain; delivery-charge sensitivity; acceptance interest.
 - **Partially supported:** offers and minimum-order confusion. Coupon use is 23/65, not a majority.
@@ -82,54 +82,54 @@
 
 **Speaker notes**
 
-> “This is the part where we want to be very precise. The 65-response dataset is synthetic — we built it as a concept-test model, not as a field survey. With that caveat: 69.2% of simulated responses said they sometimes or definitely abandon after the final bill, and 60% select reducing delivery charges. Acceptance for the concept is 78.5% Yes or Maybe. The data does not prove the market; it tells us which assumptions to test with real students. Also note the arithmetic: 35 divided by 65 is 53.8%, not 60%.”
+> “This is the part where we want to be very precise. The 65-response dataset is synthetic - we built it as a concept-test model, not as a field survey. With that caveat: 69.2% of simulated responses said they sometimes or definitely abandon after the final bill, and 60% select reducing delivery charges. Acceptance for the concept is 78.5% Yes or Maybe. The data does not prove the market; it tells us which assumptions to test with real students. Also note the arithmetic: 35 divided by 65 is 53.8%, not 60%.”
 
 **Do not say:** “65 students said…” or “69% of students in India…”
 
 ---
 
-## Slide 4 — The solution
+## Slide 4 - The solution
 
 **Title:** Budget Mode: set a cap, see the real bill.
 
 **On-slide copy**
 
-- **Step 1 — Cap:** Choose ₹150, ₹200 or a custom budget.
-- **Step 2 — Craving:** Search a dish, restaurant or craving; combine with category chips and a diet filter.
-- **Step 3 — Meals:** Ranked by closest to budget, then highest value. Every card shows the final payable and what is left.
-- **Step 4 — Bill:** Receipt-style breakdown: items, delivery fee, platform fee, GST, best valid coupon.
-- **Step 5 — Simulated done:** Trust-building confirmation. No real order, payment or account.
+- **Step 1 - Cap:** Choose ₹150, ₹200 or a custom budget.
+- **Step 2 - Craving:** Search a dish, restaurant or craving; combine with category chips and a diet filter.
+- **Step 3 - Meals:** Ranked by closest to budget, then highest value. Every card shows the final payable and what is left.
+- **Step 4 - Bill:** Receipt-style breakdown: items, delivery fee, platform fee, GST, best valid coupon.
+- **Step 5 - Simulated done:** Trust-building confirmation. No real order, payment or account.
 - **Plain-language fix:** “₹1 left” means the final payable is ₹1 **below** your budget. It is not a discount.
 
 **Speaker notes**
 
-> “Budget Mode flips the usual order. You start with your cap, then search or browse. We calculate the full bill for every valid meal combination in the sample menu and sort by what is closest to your cap. The card says exactly what is left, so there is no ambiguity. And we never place an order — the last screen is a simulation that shows the receipt and the headroom.”
+> “Budget Mode flips the usual order. You start with your cap, then search or browse. We calculate the full bill for every valid meal combination in the sample menu and sort by what is closest to your cap. The card says exactly what is left, so there is no ambiguity. And we never place an order - the last screen is a simulation that shows the receipt and the headroom.”
 
 **Demo fallback:** Screenshots in `docs/screenshots/` if the live demo fails.
 
 ---
 
-## Slide 5 — Product journey
+## Slide 5 - Product journey
 
 **Title:** A five-screen journey, demoed end to end.
 
 **On-slide copy (use five small annotated screenshots or a horizontal flow)**
 
-1. **Budget** — ₹150, ₹200, or custom cap.
-2. **Craving** — free-text search + suggestions, category chips, diet filter.
-3. **Meals** — photo cards, offer ribbon, rating/time, final bill, budget meter, add-on that still fits.
-4. **Bill** — receipt lines, coupon applied, budget headroom, explicit “simulated” label.
-5. **Done** — “Order placed (simulated)” with receipt summary and start-over.
+1. **Budget** - ₹150, ₹200, or custom cap.
+2. **Craving** - free-text search + suggestions, category chips, diet filter.
+3. **Meals** - photo cards, offer ribbon, rating/time, final bill, budget meter, add-on that still fits.
+4. **Bill** - receipt lines, coupon applied, budget headroom, explicit “simulated” label.
+5. **Done** - “Order placed (simulated)” with receipt summary and start-over.
 
 **Search behaviour:** Sample mode searches the full local dataset. Live mode sends the query to the bridge’s `/api/catalog`; the bridge forwards it to Swiggy MCP’s `search_restaurants` and filters the capped catalog as a fallback. Suggestions are sample-only and are hidden in live mode.
 
 **Speaker notes**
 
-> “Here is the journey. The new search box sits beside the craving chips, so a student can type ‘paneer’ or ‘Roll Junction’ and still narrow by category and diet. On the results screen, the card leads with the dish photo and offer, then the full bill. If a cheaper add-on still keeps the meal under budget, we suggest it — for example, adding Masala Chaas for ₹35 still leaves ₹9. The bill and done screens deliberately look like a receipt, because that is the moment of truth we are trying to make calm.”
+> “Here is the journey. The new search box sits beside the craving chips, so a student can type ‘paneer’ or ‘Roll Junction’ and still narrow by category and diet. On the results screen, the card leads with the dish photo and offer, then the full bill. If a cheaper add-on still keeps the meal under budget, we suggest it - for example, adding Masala Chaas for ₹35 still leaves ₹9. The bill and done screens deliberately look like a receipt, because that is the moment of truth we are trying to make calm.”
 
 ---
 
-## Slide 6 — Why this approach is stronger
+## Slide 6 - Why this approach is stronger
 
 **Title:** Built for trust, not just for looks.
 
@@ -144,7 +144,7 @@
 | Optional live MCP mode | Real Swiggy data can be tested locally without pretending the public demo is live |
 | Honest labels | “Demo uses sample data”, “simulated order”, “no payment” |
 | No account, no order tool | Lower privacy and safety risk for a student prototype |
-| Local images + credits | Nice visuals without copying Swiggy branding or hotlinking |
+| Local images + credits | Nice visuals without hotlinking; Swiggy logo used for context with a disclaimer |
 
 **Selection-strengthening points to add if asked**
 
@@ -160,7 +160,7 @@
 
 ---
 
-## Slide 7 — Impact and pilot
+## Slide 7 - Impact and pilot
 
 **Title:** What we would measure in a campus pilot.
 
@@ -180,7 +180,7 @@
 
 ---
 
-## Slide 8 — Feasibility, risks and mitigations
+## Slide 8 - Feasibility, risks and mitigations
 
 **Title:** What is real today, and what is not.
 
@@ -194,7 +194,7 @@
 | Swiggy rate/cart caps | Live quotes are capped (cart limit) | Show cap clearly; sample mode for larger budgets; capped candidate list |
 | Menu/variant gaps | Some items are skipped | Label live results as capped and non-exhaustive |
 | Cart replacement | Live quotes overwrite the real test cart | Explicit consent screen; no order/payment tools; clear afterwards |
-| Legal/brand | No affiliation or endorsement | Original Budget Mode branding; no Swiggy logo/trade dress copying |
+| Legal/brand | No affiliation or endorsement | Independence disclaimer; Swiggy logo used for context only; no app-screen or trade-dress copying |
 | Evidence overclaim | Survey is synthetic | Repeat caveat on slide, README and demo; real pilot survey next |
 
 **Speaker notes**
@@ -203,7 +203,7 @@
 
 ---
 
-## Slide 9 — Next steps
+## Slide 9 - Next steps
 
 **Title:** From concept test to confident pilot.
 
@@ -221,19 +221,20 @@
 
 ---
 
-## Slide 10 — References and thank you
+## Slide 10 - References and thank you
 
 **Title:** References & thank you.
 
 **On-slide copy**
 
-- **Swiggy MCP / Builders Club documentation** — live-mode integration surface and cart limits.
-- **`g3vind/swiggy-clone`** — GitHub reference for Swiggy-style information architecture and UI patterns: https://github.com/g3vind/swiggy-clone
-- **Dribbble food-ordering and food-delivery UI patterns** — visual inspiration for dense cards, offer ribbons and sticky actions: https://dribbble.com/tags/food-ordering
-- **ReactBits** — motion inspiration (used as principles only; the prototype uses local CSS animations): https://reactbits.dev/
-- **Synthetic dataset:** `data/survey-responses.synthetic.csv` — 65 simulated concept-test responses. **Not field evidence.**
-- **Two anonymised hostel-student interviews** — qualitative inputs, separate from the survey.
+- **Swiggy MCP / Builders Club documentation** - live-mode integration surface and cart limits.
+- **`g3vind/swiggy-clone`** - GitHub reference for Swiggy-style information architecture and UI patterns: https://github.com/g3vind/swiggy-clone
+- **Dribbble food-ordering and food-delivery UI patterns** - visual inspiration for dense cards, offer ribbons and sticky actions: https://dribbble.com/tags/food-ordering
+- **ReactBits** - motion inspiration (used as principles only; the prototype uses local CSS animations): https://reactbits.dev/
+- **Synthetic dataset:** `data/survey-responses.synthetic.csv` - 65 simulated concept-test responses. **Not field evidence.**
+- **Two anonymised hostel-student interviews** - qualitative inputs, separate from the survey.
 - **Food photography:** local sample images with credits in `assets/food/CREDITS.md`.
+- **Swiggy brand assets:** logo and icon used for prototype context only; see `assets/brand/README.md`.
 - **Repo / demo:** [GitHub URL] · [Live sample link] · [Contact]
 
 **Speaker notes**
@@ -242,7 +243,7 @@
 
 ---
 
-# Appendix A — likely Q&A
+# Appendix A - likely Q&A
 
 **Q: Is the 65-response survey real?**
 A: No. It is a synthetic concept-test dataset. We use it only as directional input and repeat that caveat. We plan to run a real survey before making field claims.
@@ -257,20 +258,20 @@ A: 35 ÷ 65 = 0.53846… = 53.8%. Always recompute percentages from the raw coun
 A: Final payable is ₹1 below the budget. It is headroom on the cap, not a discount.
 
 **Q: Can the app be deployed?**
-A: Yes — the static sample app can be deployed to Vercel, Netlify or GitHub Pages. The live MCP bridge should remain local until a secure hosted bridge exists.
+A: Yes - the static sample app can be deployed to Vercel, Netlify or GitHub Pages. The live MCP bridge should remain local until a secure hosted bridge exists.
 
 **Q: Does live mode use real Swiggy data?**
 A: Yes, when the optional local bridge is connected and the user explicitly switches to live data. It still never places an order or takes payment. Live quotes write test items to the user’s Swiggy cart with consent.
 
 **Q: Is this affiliated with Swiggy?**
-A: No. Budget Mode is an independent student concept. It is not affiliated with or endorsed by Swiggy, and it does not copy Swiggy branding.
+A: No. Budget Mode is an independent student concept. It is not affiliated with or endorsed by Swiggy. The Swiggy logo is used only for prototype context, with an independence disclaimer in the app footer and README.
 
 **Q: What is the strongest evidence for the problem?**
 A: The synthetic concept test suggests price and delivery-charge pain; the two interviews suggest late-night hostel-gate issues. Neither is representative field evidence.
 
 ---
 
-# Appendix B — extra selection-strengthening points
+# Appendix B - extra selection-strengthening points
 
 Use these only if the format allows more than 10 slides or if judges ask “what makes this stronger than other teams?”
 
@@ -281,7 +282,7 @@ Use these only if the format allows more than 10 slides or if judges ask “what
 5. **Honest live boundary.** Live MCP is optional, local-only, capped, consent-gated and order-free.
 6. **Accessible interaction.** Keyboard-friendly suggestions, pressed state, live regions, reduced-motion support.
 7. **Failure states thought through.** Empty search offers clear search; no-budget-fit offers nearest working budget; live failures are not counted as matches.
-8. **Local visual assets.** Food images are stored with credits; no hotlinking and no copied Swiggy logo/trade dress.
+8. **Local visual assets.** Food images and Swiggy brand assets are stored locally with credits; no hotlinking, and no Swiggy app-screen or trade-dress copying.
 9. **Deployment path is explicit.** Static deploy now; secure hosted bridge requirements documented.
 10. **Evidence hygiene is visible on the slides.** Synthetic data is named synthetic; interviews are named interviews; untested claims are named untested.
 11. **Budget headroom explained in copy.** “₹9 left in your ₹200 budget” and “Exactly at budget” replace ambiguous “under budget”.
@@ -289,7 +290,7 @@ Use these only if the format allows more than 10 slides or if judges ask “what
 
 ---
 
-# Appendix C — organisation limits pre-submission checklist
+# Appendix C - organisation limits pre-submission checklist
 
 These are **assumptions to verify**, not confirmed rules for your organisation.
 

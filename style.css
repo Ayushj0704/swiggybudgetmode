@@ -1,4 +1,4 @@
-/* Budget Mode — mobile-first prototype styles (plain CSS, no external assets) */
+/* Budget Mode - mobile-first prototype styles (plain CSS, no external assets) */
 
 :root {
   --bg: #f1eee8;
@@ -1214,7 +1214,7 @@ h3 {
 }
 
 /* ==========================================================================
-   2026 visual refresh — warm modern food-app direction
+   2026 visual refresh - warm modern food-app direction
    ReactBits-inspired motion, implemented locally with CSS only.
    ========================================================================== */
 
@@ -2459,7 +2459,7 @@ h2 {
 }
 
 /* ==========================================================================
-   Swiggy-inspired 2026 refresh — white, orange, dense, information-first.
+   Swiggy-inspired 2026 refresh - white, orange, dense, information-first.
    Appended last so it overrides the earlier warm/teal theme without
    changing the budgeting logic or the existing class contract.
    ========================================================================== */
@@ -3582,7 +3582,50 @@ h2 {
   color: var(--ink);
 }
 
+/* Header brand lockup ----------------------------------------------------- */
+
+.topline {
+  align-items: center;
+}
+
+.brand {
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-logo {
+  flex: none;
+  display: block;
+  width: auto;
+  height: 29px;
+}
+
+.brand-name {
+  padding-left: 9px;
+  border-left: 1.5px solid #eadfd3;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
 /* Small screens ----------------------------------------------------------- */
+
+@media (max-width: 390px) {
+  .brand {
+    gap: 6px;
+  }
+
+  .brand-logo {
+    height: 24px;
+  }
+
+  .brand-name {
+    padding-left: 7px;
+    font-size: 0.86rem;
+  }
+}
 
 @media (max-width: 360px) {
   .app-header {
@@ -3599,9 +3642,26 @@ h2 {
     display: none;
   }
 
+  .brand {
+    gap: 6px;
+  }
+
+  .brand-logo {
+    height: 24px;
+  }
+
+  .brand-name {
+    padding-left: 7px;
+    font-size: 0.86rem;
+  }
+
   .demo-tag {
-    font-size: 0.5rem;
+    max-width: 82px;
     padding: 3px 6px;
+    font-size: 0.48rem;
+    line-height: 1.2;
+    text-align: right;
+    white-space: normal;
   }
 
   .stepper .step-label {

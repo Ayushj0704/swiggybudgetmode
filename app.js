@@ -1,5 +1,5 @@
 /*
- * app.js — Budget Mode prototype.
+ * app.js - Budget Mode prototype.
  *
  * Pure budgeting logic (findMeals, suggestAddOn, ...) is exported for tests.
  * The mobile-first UI is attached only when a DOM is present. All restaurant
@@ -644,7 +644,7 @@
     var offer = discount > 0 ? formatRs(discount) + " OFF" : "Fits your budget";
     return (
       '<div class="meal-photo">' +
-        '<img src="' + esc(restaurantImageSrc(meal)) + '" alt="' + esc(restaurant.name || "Sample meal") + ' — sample food photo" loading="lazy" decoding="async" />' +
+        '<img src="' + esc(restaurantImageSrc(meal)) + '" alt="' + esc(restaurant.name || "Sample meal") + ' sample food photo" loading="lazy" decoding="async" />' +
         '<span class="offer-ribbon">' + esc(offer) + "</span>" +
         '<span class="meal-photo-meta">' +
           '<span class="rating-chip">★ ' + esc(restaurantRating(restaurant)) + "</span>" +
@@ -951,7 +951,7 @@
           els.footerDetail.textContent =
             "Live restaurants, menus, cart totals and coupons come from Swiggy MCP through an optional localhost bridge. No real order is placed and no payment is taken. Not affiliated with or endorsed by Swiggy.";
         }
-        document.title = "Budget Mode — live Swiggy MCP test";
+        document.title = "Budget Mode | live Swiggy MCP test";
       } else {
         els.demoTag.textContent = originalChrome.tag;
         els.demoTag.classList.remove("is-live");
@@ -1446,7 +1446,7 @@
           "<h3>" + heading + "</h3>" +
           '<p class="muted">' +
             (result.query
-              ? "Try a different dish, restaurant or craving — or clear the search."
+              ? "Try a different dish, restaurant or craving, or clear the search."
               : "No sample meal matches this craving and diet at any price. Try a different craving or diet.") +
           "</p>" +
           '<div class="empty-actions">' +

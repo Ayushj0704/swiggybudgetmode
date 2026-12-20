@@ -126,12 +126,27 @@ test("bridge serves the app and allowlisted static files with security headers",
     assert.match(html, /Demo uses sample data/);
     assert.match(html, /Connect Swiggy MCP/);
 
-    for (const asset of ["/style.css", "/app.js", "/mcpAdapter.js", "/data/restaurants.json"]) {
+    for (const asset of [
+      "/style.css",
+      "/app.js",
+      "/mcpAdapter.js",
+      "/data/restaurants.json",
+      "/assets/brand/swiggy-icon.png",
+      "/assets/brand/swiggy-logo.webp",
+      "/assets/food/rolls.jpg"
+    ]) {
       const response = await fetch(base + asset);
       assert.equal(response.status, 200, asset);
       assert.equal(response.headers.get("cache-control"), "no-store");
     }
-    for (const hidden of ["/README.md", "/tests/bill.test.js", "/mcp-bridge/server.mjs", "/package.json"]) {
+    for (const hidden of [
+      "/README.md",
+      "/tests/bill.test.js",
+      "/mcp-bridge/server.mjs",
+      "/package.json",
+      "/assets/brand/README.md",
+      "/assets/food/CREDITS.md"
+    ]) {
       const response = await fetch(base + hidden);
       assert.equal(response.status, 404, hidden);
     }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Budget Mode — 10-slide deck</title>
+<title>Budget Mode - 10-slide deck</title>
 <style>
   @page { size: 13.333in 7.5in; margin: 0; }
   * { box-sizing: border-box; }
@@ -30,8 +30,9 @@
   .cover-right { position: relative; overflow: hidden; background: #fc8019; }
   .cover-right img { width: 100%; height: 100%; object-fit: cover; opacity: .92; }
   .cover-right::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(252,128,25,.2), rgba(0,0,0,.15)); }
-  .brandline { display: flex; align-items: center; gap: 12px; margin-bottom: 38px; }
-  .mark { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; background: #fc8019; color: #fff; font-size: 22px; font-weight: 900; }
+  .brandline { display: flex; align-items: center; gap: 14px; margin-bottom: 38px; }
+  .cover-logo { height: 38px; width: auto; display: block; }
+  .brand-divider { width: 1px; height: 30px; background: #e8e8ea; }
   .brandname { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
   .cover h1 { font-size: 76px; }
   .cover .sub { margin: 0 0 30px; color: #3f3f46; font-size: 23px; line-height: 1.25; }
@@ -88,12 +89,12 @@
 <!-- 1 -->
 <section class="slide cover">
   <div class="cover-left">
-    <div class="brandline"><div class="mark">₹</div><div class="brandname">Budget Mode</div></div>
+    <div class="brandline"><img class="cover-logo" src="../assets/brand/swiggy-logo.webp" alt="Swiggy" /><span class="brand-divider"></span><div class="brandname">Budget Mode</div></div>
     <p class="kicker">Student meals · final bill included</p>
     <h1>Know the cap. See the real bill.</h1>
-    <p class="sub">Student meals that fit the <strong>final payable</strong> — after items, delivery, platform fee, GST and the best valid coupon.</p>
+    <p class="sub">Student meals that fit the <strong>final payable</strong> - after items, delivery, platform fee, GST and the best valid coupon.</p>
     <div class="cover-meta">
-      <strong>Team:</strong> [Team name] — [Member 1], [Member 2], [Member 3]<br />
+      <strong>Team:</strong> [Team name] - [Member 1], [Member 2], [Member 3]<br />
       <strong>Event:</strong> [Event] · [Date] · [Campus]
     </div>
   </div>
@@ -120,7 +121,7 @@
       </ul>
       <div class="quote-card" style="margin-bottom:10px"><strong>Interview 1 (hosteller, CSE):</strong> checks the total only on the final payment screen.</div>
       <div class="quote-card"><strong>Interview 2 (hosteller, CSE):</strong> flagged late-night delivery to the hostel gate.</div>
-      <p class="small muted" style="margin-top:10px">Two anonymised qualitative interviews — separate from the 65 synthetic rows.</p>
+      <p class="small muted" style="margin-top:10px">Two anonymised qualitative interviews - separate from the 65 synthetic rows.</p>
     </div>
   </div>
 </section>
@@ -145,7 +146,7 @@
         <li><strong>Supported (directionally):</strong> price pain, delivery-charge sensitivity, acceptance interest.</li>
         <li><strong>Partial:</strong> offers/minimum-order issues. Coupon use is 23/65, not a majority.</li>
         <li><strong>Time supported, reason not:</strong> 35/65 take 5+ minutes.</li>
-        <li><strong>Not tested by the survey:</strong> hostel-gate/late-delivery — interviews only.</li>
+        <li><strong>Not tested by the survey:</strong> hostel-gate/late-delivery - interviews only.</li>
       </ul>
       <p class="small muted">Acceptance split: Yes 17 (26.2%) · Maybe 34 (52.3%) · No 14 (21.5%).<br />Watch the arithmetic: 35/65 = 53.8%, not 60%.</p>
     </div>
@@ -201,13 +202,13 @@
         <tr><td>Optional live MCP mode</td><td>Real Swiggy data can be tested locally without pretending the public demo is live</td></tr>
         <tr><td>Honest labels</td><td>“Demo uses sample data” · “simulated order” · “no payment”</td></tr>
         <tr><td>No account, no order tool</td><td>Lower privacy and safety risk</td></tr>
-        <tr><td>Local images + credits</td><td>Nice visuals without copying Swiggy branding</td></tr>
+        <tr><td>Local images + credits</td><td>Nice visuals without hotlinking; Swiggy logo used for context with a disclaimer</td></tr>
       </tbody>
     </table>
     <div>
       <h3>Selection-strengthening points</h3>
       <ul class="verdict">
-        <li><strong>Narrow wedge:</strong> one decision — fit a final bill — not a full delivery clone.</li>
+        <li><strong>Narrow wedge:</strong> one decision - fit a final bill - not a full delivery clone.</li>
         <li><strong>Guardrails:</strong> cart-replacement consent, capped quotes, no order/payment tools, memory-only tokens.</li>
         <li><strong>Evidence honesty:</strong> synthetic survey labelled synthetic; interviews kept separate.</li>
         <li><strong>Deployable:</strong> static sample app can ship on Vercel, Netlify or GitHub Pages today.</li>
@@ -232,7 +233,7 @@
     </div>
     <div>
       <div class="card soft" style="margin-bottom:14px"><h3>4-week opt-in pilot</h3><p class="small" style="margin:0">Sample mode only for the first 2 weeks. No real orders. No personal data required. Short exit survey. Stop if participants report confusion about the simulated label.</p></div>
-      <div class="card"><h3>Why this design</h3><p class="small" style="margin:0">Measure whether a student can find a meal that fits and understand why — not downloads or “engagement”.</p></div>
+      <div class="card"><h3>Why this design</h3><p class="small" style="margin:0">Measure whether a student can find a meal that fits and understand why - not downloads or “engagement”.</p></div>
       <div class="chips"><span class="chip">campus pilot</span><span class="chip">consent-first</span><span class="chip">sample mode</span><span class="chip">comprehension check</span></div>
     </div>
   </div>
@@ -251,7 +252,7 @@
       <tr><td>Swiggy rate/cart caps</td><td>Live quotes are capped</td><td>Show cap clearly; sample mode for larger budgets; capped candidate list</td></tr>
       <tr><td>Menu/variant gaps</td><td>Some items are skipped</td><td>Label live results as capped and non-exhaustive</td></tr>
       <tr><td>Cart replacement</td><td>Live quotes overwrite the real test cart</td><td>Explicit consent screen; no order/payment tools; clear afterwards</td></tr>
-      <tr><td>Legal/brand</td><td>No affiliation or endorsement</td><td>Original Budget Mode branding; no Swiggy logo/trade dress copying</td></tr>
+      <tr><td>Legal/brand</td><td>No affiliation or endorsement</td><td>Independence disclaimer; Swiggy logo used for context only; no app-screen or trade-dress copying</td></tr>
       <tr class="risk-amber"><td>Evidence overclaim</td><td>Survey is synthetic</td><td>Repeat caveat on slide, README and demo; real pilot survey next</td></tr>
     </tbody>
   </table>
@@ -279,13 +280,14 @@
     <div>
       <h2 style="margin-bottom:12px">References</h2>
       <ul class="refs">
-        <li><strong>Swiggy MCP / Builders Club documentation</strong> — live-mode integration surface and cart limits.</li>
-        <li><strong>g3vind/swiggy-clone</strong> — GitHub UI/IA reference:<br /><span class="muted">https://github.com/g3vind/swiggy-clone</span></li>
-        <li><strong>Dribbble food-ordering patterns</strong> — visual inspiration:<br /><span class="muted">https://dribbble.com/tags/food-ordering</span></li>
-        <li><strong>ReactBits</strong> — motion inspiration only; prototype uses local CSS animation:<br /><span class="muted">https://reactbits.dev/</span></li>
-        <li><strong>Synthetic dataset:</strong> <code>data/survey-responses.synthetic.csv</code> — 65 simulated rows. <strong>Not field evidence.</strong></li>
-        <li><strong>Two anonymised hostel-student interviews</strong> — separate qualitative inputs.</li>
+        <li><strong>Swiggy MCP / Builders Club documentation</strong> - live-mode integration surface and cart limits.</li>
+        <li><strong>g3vind/swiggy-clone</strong> - GitHub UI/IA reference:<br /><span class="muted">https://github.com/g3vind/swiggy-clone</span></li>
+        <li><strong>Dribbble food-ordering patterns</strong> - visual inspiration:<br /><span class="muted">https://dribbble.com/tags/food-ordering</span></li>
+        <li><strong>ReactBits</strong> - motion inspiration only; prototype uses local CSS animation:<br /><span class="muted">https://reactbits.dev/</span></li>
+        <li><strong>Synthetic dataset:</strong> <code>data/survey-responses.synthetic.csv</code> - 65 simulated rows. <strong>Not field evidence.</strong></li>
+        <li><strong>Two anonymised hostel-student interviews</strong> - separate qualitative inputs.</li>
         <li><strong>Food photography:</strong> local sample images with credits in <code>assets/food/CREDITS.md</code>.</li>
+        <li><strong>Swiggy brand assets:</strong> logo and icon used for prototype context only; see <code>assets/brand/README.md</code>.</li>
       </ul>
     </div>
     <div>

@@ -1,4 +1,4 @@
-# Budget Mode — optional local Swiggy MCP bridge
+# Budget Mode - optional local Swiggy MCP bridge
 
 This folder is an **optional testing sidecar**. The submitted prototype in the parent folder stays sample-only by default: open `index.html` or serve the root folder statically and nothing here runs or is needed.
 
@@ -21,7 +21,7 @@ https://mcp.swiggy.com/food   (or a staging/override URL)
 ```
 
 - **Server binding:** `127.0.0.1` only (default port `8787`).
-- **Static app:** serves only `index.html`, `style.css`, `app.js`, `mcpAdapter.js` and `data/restaurants.json`; no directory listing, no `.env`, no tokens.
+- **Static app:** serves only `index.html`, `style.css`, `app.js`, `mcpAdapter.js`, `data/restaurants.json` and the allowlisted local images in `assets/brand/` and `assets/food/`; no directory listing, no `.env`, no tokens.
 - **OAuth callback:** `http://localhost:8787/auth/callback` by default. Registration/client metadata and PKCE verifier/state stay in the bridge process; tokens are never stored in `localStorage`/cookies, written to disk or logged. Access tokens are refreshed in memory.
 - **No order/payment tools:** only the allowlisted tools below are reachable. `place_food_order` (and any payment/order-like tool) is blocked before any network call.
 - **Default-mode protection:** sample mode remains untouched on `file://`, plain static hosting, or the bridge when you have not clicked **Use live data**. While signed in but using sample data, the header tag still says **"Demo uses sample data"**.
@@ -88,7 +88,7 @@ npm start
 
 ---
 
-## Manual checkpoints — what only you can do
+## Manual checkpoints - what only you can do
 
 The bridge and UI handle the coding, but the following steps need you in the browser (and, where noted, in the Swiggy app):
 
@@ -150,7 +150,7 @@ The script verifies `orderPlacement: "simulated"` and fails if the bridge report
 
 ## HTTP API (same-origin only)
 
-All routes are on `http://localhost:8787`. POST routes require `Content-Type: application/json`, `X-Budget-Mode: live`, and (when a browser sends `Origin`) a same-origin `Origin`. Requests with a non-localhost `Host` are rejected. No CORS headers are served. Logs include only route, status, code and timing — never tokens, OTPs, phone numbers or request bodies.
+All routes are on `http://localhost:8787`. POST routes require `Content-Type: application/json`, `X-Budget-Mode: live`, and (when a browser sends `Origin`) a same-origin `Origin`. Requests with a non-localhost `Host` are rejected. No CORS headers are served. Logs include only route, status, code and timing - never tokens, OTPs, phone numbers or request bodies.
 
 | Route | Purpose |
 |---|---|
@@ -212,9 +212,9 @@ npm run test:all  # the above + the 13 sample-mode tests
 
 All tests run against local mock OAuth/MCP objects and temporary localhost servers; no Swiggy account or network call to Swiggy is needed.
 
-- `tests/oauth.test.mjs` — discovery, DCR, PKCE state, callback exchange, state reuse/expiry, refresh/rotation, denied callback, env tokens, missing tokens.
-- `tests/api.test.mjs` — menu/address/cart normalization, catalog cache, quote consent/coupon/cap flow, parser behavior, tool allowlist.
-- `tests/live-client.test.mjs` — capped live candidate builder, ordering, real-quote-only result ranking, no-match nearest verified total, consent propagation and partial failures.
-- `tests/server.test.mjs` — static allowlist/security headers, Host/Origin/header checks, API and OAuth routes, error mapping, request size limits, smoke script read-only/consent behavior.
+- `tests/oauth.test.mjs` - discovery, DCR, PKCE state, callback exchange, state reuse/expiry, refresh/rotation, denied callback, env tokens, missing tokens.
+- `tests/api.test.mjs` - menu/address/cart normalization, catalog cache, quote consent/coupon/cap flow, parser behavior, tool allowlist.
+- `tests/live-client.test.mjs` - capped live candidate builder, ordering, real-quote-only result ranking, no-match nearest verified total, consent propagation and partial failures.
+- `tests/server.test.mjs` - static allowlist/security headers, Host/Origin/header checks, API and OAuth routes, error mapping, request size limits, smoke script read-only/consent behavior.
 
 For the real end-to-end test, use the manual checklist above and `npm run smoke`.

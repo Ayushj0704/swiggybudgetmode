@@ -13,7 +13,11 @@ const MIME = {
   ".js": "text/javascript; charset=utf-8",
   ".mjs": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
-  ".svg": "image/svg+xml"
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp"
 };
 
 const STATIC_FILES = new Map([
@@ -22,7 +26,15 @@ const STATIC_FILES = new Map([
   ["/style.css", "style.css"],
   ["/app.js", "app.js"],
   ["/mcpAdapter.js", "mcpAdapter.js"],
-  ["/data/restaurants.json", path.join("data", "restaurants.json")]
+  ["/data/restaurants.json", path.join("data", "restaurants.json")],
+  ["/assets/brand/swiggy-icon.png", path.join("assets", "brand", "swiggy-icon.png")],
+  ["/assets/brand/swiggy-logo.webp", path.join("assets", "brand", "swiggy-logo.webp")],
+  ["/assets/food/beverages.jpg", path.join("assets", "food", "beverages.jpg")],
+  ["/assets/food/biryani.jpg", path.join("assets", "food", "biryani.jpg")],
+  ["/assets/food/rolls.jpg", path.join("assets", "food", "rolls.jpg")],
+  ["/assets/food/snacks.jpg", path.join("assets", "food", "snacks.jpg")],
+  ["/assets/food/sweets.jpg", path.join("assets", "food", "sweets.jpg")],
+  ["/assets/food/thali.jpg", path.join("assets", "food", "thali.jpg")]
 ]);
 
 const BASE_HEADERS = {

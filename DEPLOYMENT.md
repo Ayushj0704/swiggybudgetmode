@@ -2,32 +2,33 @@
 
 ## Short answer
 
-**Yes — the sample app can be deployed.** It is a static site: HTML, CSS, vanilla JS, JSON and local images. There is no build step. Vercel, Netlify and GitHub Pages can host it.
+**Yes - the sample app can be deployed.** It is a static site: HTML, CSS, vanilla JS, JSON and local images. There is no build step. Vercel, Netlify and GitHub Pages can host it.
 
-**No — the live Swiggy MCP mode is not ready for public deployment.** The bridge is a localhost-only engineering proof. It keeps OAuth tokens in memory, uses a single local session and deliberately mutates the user’s real Swiggy test cart to verify quotes. Do not expose it to the public internet as-is. Keep live mode local for the submission and show the sample app publicly.
+**No - the live Swiggy MCP mode is not ready for public deployment.** The bridge is a localhost-only engineering proof. It keeps OAuth tokens in memory, uses a single local session and deliberately mutates the user’s real Swiggy test cart to verify quotes. Do not expose it to the public internet as-is. Keep live mode local for the submission and show the sample app publicly.
 
 ## What can be deployed where
 
 | Target | Sample mode | Live MCP mode |
 |---|---|---|
-| Vercel | Yes — static deploy from repo root | No — do not deploy `mcp-bridge` publicly |
-| Netlify | Yes — static deploy from repo root | No |
-| GitHub Pages | Yes — static branch / Actions deploy | No |
+| Vercel | Yes - static deploy from repo root | No - do not deploy `mcp-bridge` publicly |
+| Netlify | Yes - static deploy from repo root | No |
+| GitHub Pages | Yes - static branch / Actions deploy | No |
 | Local `python -m http.server` | Yes | Yes, with the separate local bridge |
 
 ## Files that make the deploy work
 
-- `vercel.json` — clean URLs, basic security headers, asset caching.
-- `.vercelignore` — excludes `mcp-bridge/`, tests, docs and decks from the public sample deploy.
-- `netlify.toml` — publish root, basic headers.
-- `.nojekyll` — tells GitHub Pages not to run Jekyll.
-- `data/restaurants.json` — sample dataset.
-- `assets/food/` — local images and credits.
-- `mcpAdapter.js`, `app.js`, `style.css`, `index.html` — the static app.
+- `vercel.json` - clean URLs, basic security headers, asset caching.
+- `.vercelignore` - excludes `mcp-bridge/`, tests, docs and decks from the public sample deploy.
+- `netlify.toml` - publish root, basic headers.
+- `.nojekyll` - tells GitHub Pages not to run Jekyll.
+- `data/restaurants.json` - sample dataset.
+- `assets/food/` - local sample photos and credits.
+- `assets/brand/` - local Swiggy logo/icon and source note.
+- `mcpAdapter.js`, `app.js`, `style.css`, `index.html` - the static app.
 
 The live-only files under `mcp-bridge/` are intentionally excluded from the public deploy.
 
-## Option 1 — Vercel (recommended)
+## Option 1 - Vercel (recommended)
 
 ### Dashboard
 
@@ -36,10 +37,10 @@ The live-only files under `mcp-bridge/` are intentionally excluded from the publ
 3. Framework preset: **Other**. Root directory: `.`. Build command: empty. Output directory: `.`.
 4. Deploy.
 5. Open the URL and check:
-   - header says **Demo uses sample data**;
+   - header shows the Swiggy logo, Budget Mode and **Demo uses sample data**;
    - budget → craving → search `paneer` → meals → bill → simulated done works;
    - no console errors;
-   - images load from `/assets/food/...`.
+   - logo and images load from `/assets/brand/...` and `/assets/food/...`.
 
 ### CLI (optional)
 
@@ -53,7 +54,7 @@ Use the repo root. Do not set a build command. For production:
 npx vercel --prod
 ```
 
-## Option 2 — Netlify
+## Option 2 - Netlify
 
 1. **Add new site → Import an existing project**.
 2. Pick the repo.
@@ -67,7 +68,7 @@ CLI:
 npx netlify deploy --prod --dir .
 ```
 
-## Option 3 — GitHub Pages
+## Option 3 - GitHub Pages
 
 The simplest path is to publish the repository root from the `main` branch.
 
@@ -80,7 +81,7 @@ The simplest path is to publish the repository root from the `main` branch.
 Notes:
 
 - `.nojekyll` is included so files starting with `_` are not ignored.
-- All asset paths are relative (`assets/food/...`, `data/restaurants.json`), so a project subpath works.
+- All asset paths are relative (`assets/food/...`, `assets/brand/...`, `data/restaurants.json`), so a project subpath works.
 - If you prefer Actions, deploy the same root as a static artifact. Do not include `mcp-bridge/` in the Pages artifact.
 
 ## Post-deploy checklist
@@ -95,7 +96,8 @@ Notes:
 - [ ] Bill screen shows receipt lines and budget note.
 - [ ] Done screen says **Order placed (simulated)**.
 - [ ] 320px viewport has no horizontal scroll.
-- [ ] Food images load from the deployed origin (no hotlinks).
+- [ ] Food images and Swiggy logo load from the deployed origin (no hotlinks).
+- [ ] Footer independence disclaimer is visible.
 - [ ] No `.env`, token or bridge files are publicly reachable.
 - [ ] `https://<deploy>/mcp-bridge/.env` and similar paths are 404.
 

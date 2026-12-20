@@ -132,7 +132,7 @@ async function request(base, pathname, options = {}) {
         "Your Swiggy cart has items. Review them in Swiggy and re-run with --confirm-replace-cart only if you agree to replace them."
       );
     }
-    throw new SmokeFailure(`${pathname}: ${code} — ${info.message || "request failed"}`);
+    throw new SmokeFailure(`${pathname}: ${code} - ${info.message || "request failed"}`);
   }
   return data;
 }
@@ -202,7 +202,7 @@ async function main() {
   console.log(`  saved addresses: ${Array.isArray(addressData.addresses) ? addressData.addresses.length : 0}`);
   if (status.selectedAddressId) {
     const chosen = (addressData.addresses || []).find((a) => a.id === status.selectedAddressId);
-    console.log(`  selected address: ${chosen ? chosen.label + " — " + chosen.addressLine : status.selectedAddressId}`);
+    console.log(`  selected address: ${chosen ? chosen.label + " - " + chosen.addressLine : status.selectedAddressId}`);
   } else {
     throw new ManualCheckpoint(
       "No delivery address is selected. In the browser live bar click Use live data and pick an address, or re-run with --address <id>."

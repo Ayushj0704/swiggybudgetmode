@@ -1,6 +1,10 @@
-# Budget Mode — student prototype
+# Budget Mode - student prototype
 
-**One line:** Tell us your budget. We show the meals whose **final payable** fits — after items, delivery fee, platform fee, GST and the best valid coupon.
+<p>
+  <img src="assets/brand/swiggy-logo.webp" alt="Swiggy" width="210" />
+</p>
+
+**One line:** Tell us your budget. We show the meals whose **final payable** fits - after items, delivery fee, platform fee, GST and the best valid coupon.
 
 A mobile-first student concept prototype for **Swiggy Food for Thought 2.0**. It demonstrates one complete simulated journey:
 
@@ -17,9 +21,9 @@ A mobile-first student concept prototype for **Swiggy Food for Thought 2.0**. It
 
 ## Highlights
 
-- **Final-payable-first ranking.** Every meal is sorted by how close its full bill is to the budget — not by item price alone.
+- **Final-payable-first ranking.** Every meal is sorted by how close its full bill is to the budget - not by item price alone.
 - **Search that composes.** Free-text search works alongside craving chips and the veg / non-veg filter. Sample mode searches the full local dataset.
-- **Clear money language.** Cards say “₹9 left in your ₹200 budget” or “Exactly at your budget”. “₹1 left” means the final payable is ₹1 below the cap — it is not a discount.
+- **Clear money language.** Cards say “₹9 left in your ₹200 budget” or “Exactly at your budget”. “₹1 left” means the final payable is ₹1 below the cap - it is not a discount.
 - **Receipt-style bill.** Item total, delivery fee, platform fee, GST, best valid coupon, final total and budget headroom are shown line by line.
 - **Honest modes.** Sample mode is default. Live Swiggy MCP is opt-in, local-only, capped, consent-gated and never exposes order or payment tools.
 - **Deployable static app.** No build step. Vercel, Netlify and GitHub Pages configs are included.
@@ -36,13 +40,13 @@ More screenshots are in [`docs/screenshots/`](docs/screenshots/). The food photo
 
 ## Quick start
 
-### Option A — open `index.html` directly
+### Option A - open `index.html` directly
 
 Double-click `index.html` in a modern browser. No install or build step.
 
 Some browsers block reading local JSON from `file://`. For that path, `mcpAdapter.js` includes an offline mirror of `data/restaurants.json` and uses it automatically.
 
-### Option B — local server (recommended)
+### Option B - local server (recommended)
 
 ```powershell
 python -m http.server 8000
@@ -51,7 +55,7 @@ python -m http.server 8000
 
 Any static server works, for example `npx serve .`. Serving over HTTP lets the adapter read `data/restaurants.json` directly.
 
-### Option C — optional local live Swiggy MCP bridge (testing only)
+### Option C - optional local live Swiggy MCP bridge (testing only)
 
 ```powershell
 cd mcp-bridge
@@ -105,18 +109,18 @@ Requires Node 18+ (verified on Node v24.13.0). The sample app has **no npm depen
 
 ## Interface notes
 
-The UI was refreshed toward a Swiggy-inspired pattern: white base, orange accent, charcoal text, dense information-first cards, food photos, offer ribbons, rating/time chips, a sticky “Show meals that fit” action, a receipt-style bill and subtle local CSS animation. It does **not** copy Swiggy branding, logos or trade dress.
+The UI was refreshed toward a Swiggy-inspired pattern: white base, orange accent, charcoal text, dense information-first cards, food photos, offer ribbons, rating/time chips, a sticky “Show meals that fit” action, a receipt-style bill and subtle local CSS animation. The app header uses the Swiggy logo and icon from `assets/brand/` for prototype context, with an independence disclaimer in the footer. It does **not** copy Swiggy app screens, proprietary UI assets or trade dress.
 
 - All motion is local CSS and respects `prefers-reduced-motion`.
 - Fonts are system fonts; there are no external font or script dependencies.
-- Images are local files in `assets/food/`.
+- Images are local files in `assets/food/` and `assets/brand/`.
 - Motion/component ideas were informed by ReactBits as a reference only; there is no React runtime.
 
 ## Evidence and research limits
 
 ### Synthetic concept-test dataset
 
-File: [`data/survey-responses.synthetic.csv`](data/survey-responses.synthetic.csv) — **65 simulated rows**, every row marked `is_synthetic=TRUE`.
+File: [`data/survey-responses.synthetic.csv`](data/survey-responses.synthetic.csv) - **65 simulated rows**, every row marked `is_synthetic=TRUE`.
 
 | Signal | Count | Share |
 |---|---:|---:|
@@ -140,7 +144,7 @@ Two anonymised hostel-student interviews (hostel residents, CSE) are separate qu
 - **Supported directionally:** price pain, delivery-charge sensitivity, acceptance interest.
 - **Partial:** offers/minimum-order issues; coupon use is 23/65, not a majority.
 - **Time supported, reason not established:** 35/65 take 5+ minutes.
-- **Not tested by the survey:** hostel-gate/late-delivery — interviews only.
+- **Not tested by the survey:** hostel-gate/late-delivery - interviews only.
 
 Full detail, arithmetic and the real field-study plan: [`docs/RESEARCH.md`](docs/RESEARCH.md).
 
@@ -163,10 +167,10 @@ In the optional live bridge mode, the header switches to **Live Swiggy data · o
 
 **Short answer:** the static sample app can be deployed to Vercel, Netlify or GitHub Pages today. The live MCP mode should stay local for submission; a public live bridge would need a secure multi-user design first.
 
-- `vercel.json` — clean URLs, basic security headers, asset caching.
-- `.vercelignore` — excludes `mcp-bridge/`, tests, docs and deck from the public sample deploy.
-- `netlify.toml` — publish root, basic headers.
-- `.nojekyll` — GitHub Pages.
+- `vercel.json` - clean URLs, basic security headers, asset caching.
+- `.vercelignore` - excludes `mcp-bridge/`, tests, docs and deck from the public sample deploy.
+- `netlify.toml` - publish root, basic headers.
+- `.nojekyll` - GitHub Pages.
 
 Full steps, post-deploy checklist and the live-mode security boundary: [`DEPLOYMENT.md`](DEPLOYMENT.md).
 
@@ -178,6 +182,9 @@ Full steps, post-deploy checklist and the live-mode security boundary: [`DEPLOYM
 ├── style.css                      # Swiggy-inspired local UI, search, motion; no external assets
 ├── app.js                         # pure budgeting/search logic + browser UI
 ├── mcpAdapter.js                  # the only sample-data reader; search suggestions + live seam
+├── assets/
+│   ├── brand/                     # Swiggy logo/icon + source and trademark note
+│   └── food/                      # local sample photos + CREDITS.md
 ├── data/
 │   ├── restaurants.json           # sample dataset: 6 restaurants, 30 items, 4 coupons
 │   └── survey-responses.synthetic.csv  # 65 synthetic concept-test rows (not field evidence)
@@ -262,9 +269,9 @@ Candidates are tried cheapest-first; at most one suggestion. Example: at Campus 
 
 ### Optional concept: Hostel Pool
 
-Not built in this prototype. It remains an optional layer to try only after the core Budget Mode works — friends pool an order to split fees and reach the free-delivery minimum. Swiggy already has group ordering, so it is a fee-saving matching layer, not a new group-cart feature.
+Not built in this prototype. It remains an optional layer to try only after the core Budget Mode works - friends pool an order to split fees and reach the free-delivery minimum. Swiggy already has group ordering, so it is a fee-saving matching layer, not a new group-cart feature.
 
-## `mcpAdapter.js` — the Swiggy MCP seam
+## `mcpAdapter.js` - the Swiggy MCP seam
 
 `mcpAdapter.js` is the **only** file that reads restaurant/coupon data. Sample functions carry the comment `// Production: replace with the matching Swiggy MCP tool call`.
 
@@ -309,24 +316,25 @@ Notes:
 
 ## Presentation and docs
 
-- [`docs/PRESENTATION-CONTENT.md`](docs/PRESENTATION-CONTENT.md) — revised 10-slide content pack with speaker notes, Q&A, evidence limits, selection-strengthening points and an **assumed** organisation-limit checklist (verify the real rulebook).
-- [`docs/RESEARCH.md`](docs/RESEARCH.md) — synthetic dataset, arithmetic, interview limits, real-study plan.
-- [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md) — 6–8 minute demo script, exact sample numbers and fallback.
-- [`deck/slides.md`](deck/slides.md) / [`deck/slides.html`](deck/slides.html) / [`deck/slides.pdf`](deck/slides.pdf) — 10-slide deck, 16:9, ~1.6 MB PDF.
-- [`DEPLOYMENT.md`](DEPLOYMENT.md) — static deployment steps and the live-mode boundary.
+- [`docs/PRESENTATION-CONTENT.md`](docs/PRESENTATION-CONTENT.md) - revised 10-slide content pack with speaker notes, Q&A, evidence limits, selection-strengthening points and an **assumed** organisation-limit checklist (verify the real rulebook).
+- [`docs/RESEARCH.md`](docs/RESEARCH.md) - synthetic dataset, arithmetic, interview limits, real-study plan.
+- [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md) - 6–8 minute demo script, exact sample numbers and fallback.
+- [`deck/slides.md`](deck/slides.md) / [`deck/slides.html`](deck/slides.html) / [`deck/slides.pdf`](deck/slides.pdf) - 10-slide deck, 16:9, ~1.6 MB PDF.
+- [`DEPLOYMENT.md`](DEPLOYMENT.md) - static deployment steps and the live-mode boundary.
 
 **Before submitting:** confirm your organisation’s actual slide limit, file-size cap, time limit, template, event name, team name and member details. This repo assumes 10 slides, 16:9, under 10 MB and 6–8 minutes, but those are assumptions, not verified rules.
 
 ## References and credits
 
-- **Swiggy MCP / Builders Club documentation** — live-mode integration surface and cart limits.
-- **`g3vind/swiggy-clone`** — GitHub UI/IA reference: <https://github.com/g3vind/swiggy-clone>
-- **Dribbble food-ordering patterns** — visual inspiration only: <https://dribbble.com/tags/food-ordering>
-- **ReactBits** — motion inspiration only; no React runtime: <https://reactbits.dev/>
-- **Food images** — local sample photography; see [`assets/food/CREDITS.md`](assets/food/CREDITS.md).
-- **Synthetic survey** — [`data/survey-responses.synthetic.csv`](data/survey-responses.synthetic.csv); not field evidence.
-- **Interviews** — two anonymised hostel-student conversations; separate qualitative inputs.
+- **Swiggy MCP / Builders Club documentation** - live-mode integration surface and cart limits.
+- **`g3vind/swiggy-clone`** - GitHub UI/IA reference: <https://github.com/g3vind/swiggy-clone>
+- **Dribbble food-ordering patterns** - visual inspiration only: <https://dribbble.com/tags/food-ordering>
+- **ReactBits** - motion inspiration only; no React runtime: <https://reactbits.dev/>
+- **Food images** - local sample photography; see [`assets/food/CREDITS.md`](assets/food/CREDITS.md).
+- **Swiggy brand assets** - logo and icon for prototype context; see [`assets/brand/README.md`](assets/brand/README.md). Swiggy and the Swiggy logo are trademarks of their respective owner.
+- **Synthetic survey** - [`data/survey-responses.synthetic.csv`](data/survey-responses.synthetic.csv); not field evidence.
+- **Interviews** - two anonymised hostel-student conversations; separate qualitative inputs.
 
 ## Independence
 
-Budget Mode is an independent student concept. It is not affiliated with, sponsored by or endorsed by Swiggy. Swiggy names are used only to describe the problem context and an optional MCP integration; no Swiggy logo or trade dress is copied.
+Budget Mode is an independent student concept. It is not affiliated with, sponsored by or endorsed by Swiggy. The Swiggy name and logo are used only to identify the problem context and the optional MCP integration; no Swiggy app screens or trade dress are copied.

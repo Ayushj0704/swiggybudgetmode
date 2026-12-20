@@ -1,7 +1,7 @@
 "use strict";
 
 /**
- * Task 3 automated tests — plain Node test runner, no dependencies.
+ * Task 3 automated tests - plain Node test runner, no dependencies.
  * Run with: node --test tests/bill.test.js
  */
 

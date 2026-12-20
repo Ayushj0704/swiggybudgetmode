@@ -9,7 +9,7 @@ Budget Mode is a student concept prototype. This file separates what is **real**
 | `data/survey-responses.synthetic.csv` | **Synthetic concept-test dataset** | 65 simulated rows | Directional design signals and presentation arithmetic | Claims about real students or the market |
 | Two anonymised hostel-student conversations | Qualitative interviews | 2 students | Problem framing, late-night hostel-gate hypothesis | Percentages, prevalence or statistical claims |
 | Prototype smoke tests | Engineering checks | Automated + manual | Correct bill math, search, live bridge behaviour | User desirability or willingness to pay |
-| Public references (Swiggy MCP docs, `g3vind/swiggy-clone`, Dribbble, ReactBits) | Secondary/design references | — | UI inspiration and integration grounding | Evidence of student demand |
+| Public references (Swiggy MCP docs, `g3vind/swiggy-clone`, Dribbble, ReactBits) | Secondary/design references | - | UI inspiration and integration grounding | Evidence of student demand |
 
 > **Rule for the presentation:** say “in our synthetic concept test” before quoting any of the 65-response percentages. Never say “65 students said”.
 
@@ -19,15 +19,15 @@ File: `data/survey-responses.synthetic.csv`
 
 Columns:
 
-- `response_id` — `S001` to `S065`.
-- `is_synthetic` — `TRUE` on every row.
-- `abandon_after_final_bill` — `Sometimes`, `Definitely`, `Rarely`, `Never`.
-- `decision_time_bucket` — `Under 2 min`, `2-5 min`, `5-10 min`, `10+ min`.
-- `reduces_delivery_charges` — boolean.
-- `uses_coupons` — boolean.
-- `chooses_cheaper_restaurant` — boolean.
-- `budget_mode_acceptance` — `Yes`, `Maybe`, `No`.
-- `note` — “Synthetic concept-test row; not a real respondent.”
+- `response_id` - `S001` to `S065`.
+- `is_synthetic` - `TRUE` on every row.
+- `abandon_after_final_bill` - `Sometimes`, `Definitely`, `Rarely`, `Never`.
+- `decision_time_bucket` - `Under 2 min`, `2-5 min`, `5-10 min`, `10+ min`.
+- `reduces_delivery_charges` - boolean.
+- `uses_coupons` - boolean.
+- `chooses_cheaper_restaurant` - boolean.
+- `budget_mode_acceptance` - `Yes`, `Maybe`, `No`.
+- `note` - “Synthetic concept-test row; not a real respondent.”
 
 The rows are intentionally shuffled with a fixed pseudo-random seed so that columns are not obviously clustered. The file is **not** a real survey export.
 
@@ -63,13 +63,13 @@ The rows are intentionally shuffled with a fixed pseudo-random seed so that colu
 
 These are two informal conversations with hostel-resident CSE students. They were not recorded as part of the 65-response dataset and are not a representative sample. No names, phone numbers or identifying details are stored.
 
-### Interview 1 — hosteller, CSE
+### Interview 1 - hosteller, CSE
 
 - Checks the total only on the final payment screen.
 - Says the final total feels much higher than the menu price once delivery and fees appear.
 - Would use a budget-first view if it still let them browse normal food. (Paraphrased summary, not a verbatim quote.)
 
-### Interview 2 — hosteller, CSE
+### Interview 2 - hosteller, CSE
 
 - Flagged late-night delivery to the hostel gate as a real problem.
 - The hostel-gate/late-delivery theme is the main unique point from this conversation. (Paraphrased summary, not a verbatim quote.)
@@ -112,8 +112,8 @@ Before making field claims:
 
 ## References
 
-- `g3vind/swiggy-clone` — GitHub reference for Swiggy-style information architecture and UI patterns: <https://github.com/g3vind/swiggy-clone>
-- Dribbble food-ordering patterns — visual inspiration only: <https://dribbble.com/tags/food-ordering>
-- ReactBits — motion inspiration only; the prototype uses local CSS animation: <https://reactbits.dev/>
-- Swiggy MCP / Builders Club documentation — live-mode integration surface and cart limits.
+- `g3vind/swiggy-clone` - GitHub reference for Swiggy-style information architecture and UI patterns: <https://github.com/g3vind/swiggy-clone>
+- Dribbble food-ordering patterns - visual inspiration only: <https://dribbble.com/tags/food-ordering>
+- ReactBits - motion inspiration only; the prototype uses local CSS animation: <https://reactbits.dev/>
+- Swiggy MCP / Builders Club documentation - live-mode integration surface and cart limits.
 - Local food images and credits: `assets/food/CREDITS.md`.
