@@ -26,7 +26,7 @@ A mobile-first student concept prototype for **Swiggy Food for Thought 2.0**. It
 - **Clear money language.** Cards say “₹9 left in your ₹200 budget” or “Exactly at your budget”. “₹1 left” means the final payable is ₹1 below the cap - it is not a discount.
 - **Receipt-style bill.** Item total, delivery fee, platform fee, GST, best valid coupon, final total and budget headroom are shown line by line.
 - **Honest modes.** Sample mode is default. Live Swiggy MCP is opt-in, local-only, capped, consent-gated and never exposes order or payment tools.
-- **Deployable static app.** No build step. Vercel, Netlify and GitHub Pages configs are included.
+- **Deployable static app.** Local app needs no build step. Vercel uses a tiny copy script to publish only `dist/`; Netlify and GitHub Pages configs are included.
 - **Evidence, labelled.** The 65-response concept-test CSV is **synthetic**, not real field evidence. The two hostel-student interviews are separate qualitative inputs.
 - **Tested logic.** 47 automated tests: 13 sample-mode/UI-independent tests plus 34 bridge/server/OAuth/live-helper tests.
 
@@ -167,10 +167,12 @@ In the optional live bridge mode, the header switches to **Live Swiggy data · o
 
 **Short answer:** the static sample app can be deployed to Vercel, Netlify or GitHub Pages today. The live MCP mode should stay local for submission; a public live bridge would need a secure multi-user design first.
 
-- `vercel.json` - clean URLs, basic security headers, asset caching.
-- `.vercelignore` - excludes `mcp-bridge/`, tests, docs and deck from the public sample deploy.
+- `vercel.json` + `package.json` + `scripts/build-vercel.mjs` - forces Framework Preset Other and copies only the static app files into `dist/` for Vercel. The local app itself still needs no build step.
+- `.vercelignore` - excludes `mcp-bridge/`, tests, docs, deck and `dist/` from the public sample deploy.
 - `netlify.toml` - publish root, basic headers.
 - `.nojekyll` - GitHub Pages.
+
+If Vercel reports `No entrypoint found in /vercel/build/mcp-bridge`, confirm Root Directory is the repo root (not `mcp-bridge`), Framework Preset is **Other**, and redeploy the latest commit. See the troubleshooting section in [`DEPLOYMENT.md`](DEPLOYMENT.md).
 
 Full steps, post-deploy checklist and the live-mode security boundary: [`DEPLOYMENT.md`](DEPLOYMENT.md).
 
@@ -207,6 +209,8 @@ Full steps, post-deploy checklist and the live-mode security boundary: [`DEPLOYM
 │   ├── slides.md                  # 10-slide deck text
 │   ├── slides.html                # print-to-PDF source
 │   └── slides.pdf                 # 10-slide, 16:9 PDF export (~1.6 MB)
+├── scripts/build-vercel.mjs       # Vercel-only: copies 13 static files to dist/
+├── package.json                   # root build script for Vercel; no dependencies
 ├── vercel.json / netlify.toml / .nojekyll / .vercelignore
 ├── DEPLOYMENT.md
 └── README.md

@@ -22,3 +22,6 @@ tmp/
 # Local screenshots and test output
 test-results/
 playwright-report/
+
+# Vercel static build output
+dist/

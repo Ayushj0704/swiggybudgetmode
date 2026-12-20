@@ -2,7 +2,7 @@
 
 ## Short answer
 
-**Yes - the sample app can be deployed.** It is a static site: HTML, CSS, vanilla JS, JSON and local images. There is no build step. Vercel, Netlify and GitHub Pages can host it.
+**Yes - the sample app can be deployed.** It is a static site: HTML, CSS, vanilla JS, JSON and local images. Local preview has no build step. Vercel runs a small copy script to publish only `dist/`; Netlify and GitHub Pages can serve the repo root directly.
 
 **No - the live Swiggy MCP mode is not ready for public deployment.** The bridge is a localhost-only engineering proof. It keeps OAuth tokens in memory, uses a single local session and deliberately mutates the user’s real Swiggy test cart to verify quotes. Do not expose it to the public internet as-is. Keep live mode local for the submission and show the sample app publicly.
 
@@ -10,15 +10,16 @@
 
 | Target | Sample mode | Live MCP mode |
 |---|---|---|
-| Vercel | Yes - static deploy from repo root | No - do not deploy `mcp-bridge` publicly |
+| Vercel | Yes - static deploy from repo root, publishes `dist/` | No - do not deploy `mcp-bridge` publicly |
 | Netlify | Yes - static deploy from repo root | No |
 | GitHub Pages | Yes - static branch / Actions deploy | No |
 | Local `python -m http.server` | Yes | Yes, with the separate local bridge |
 
 ## Files that make the deploy work
 
-- `vercel.json` - clean URLs, basic security headers, asset caching.
-- `.vercelignore` - excludes `mcp-bridge/`, tests, docs and decks from the public sample deploy.
+- `vercel.json` - sets Framework Preset to Other, copies the static app to `dist/`, enables clean URLs, security headers and asset caching.
+- `package.json` + `scripts/build-vercel.mjs` - Vercel-only build step that copies the 13 static app files to `dist/`. The local app still needs no build step.
+- `.vercelignore` - excludes `mcp-bridge/`, tests, docs, deck, `dist` and Markdown from the public deploy.
 - `netlify.toml` - publish root, basic headers.
 - `.nojekyll` - tells GitHub Pages not to run Jekyll.
 - `data/restaurants.json` - sample dataset.
@@ -26,7 +27,7 @@
 - `assets/brand/` - local Swiggy logo/icon and source note.
 - `mcpAdapter.js`, `app.js`, `style.css`, `index.html` - the static app.
 
-The live-only files under `mcp-bridge/` are intentionally excluded from the public deploy.
+The live-only files under `mcp-bridge/` are intentionally excluded from the public deploy. Vercel builds `dist/` from an explicit allowlist, so the public deployment cannot include the bridge or its `package.json`.
 
 ## Option 1 - Vercel (recommended)
 
@@ -34,7 +35,11 @@ The live-only files under `mcp-bridge/` are intentionally excluded from the publ
 
 1. Push this repo to GitHub (`https://github.com/Ayushj0704/swiggybudgetmode.git`).
 2. In Vercel: **Add New → Project → Import Git Repository**.
-3. Framework preset: **Other**. Root directory: `.`. Build command: empty. Output directory: `.`.
+3. Check these settings before deploying:
+   - **Root Directory:** repo root `/` (blank in the dashboard, not `mcp-bridge`).
+   - **Framework Preset:** **Other**.
+   - **Build Command:** leave blank so `vercel.json` can set `node scripts/build-vercel.mjs`.
+   - **Output Directory:** leave blank so `vercel.json` can set `dist`.
 4. Deploy.
 5. Open the URL and check:
    - header shows the Swiggy logo, Budget Mode and **Demo uses sample data**;
@@ -48,11 +53,24 @@ The live-only files under `mcp-bridge/` are intentionally excluded from the publ
 npx vercel
 ```
 
-Use the repo root. Do not set a build command. For production:
+Use the repo root. The repo's `vercel.json` supplies the Vercel-only build command and `dist` output. For production:
 
 ```powershell
 npx vercel --prod
 ```
+
+### Fixing `No entrypoint found in /vercel/build/mcp-bridge`
+
+That error means Vercel is treating the optional local bridge as a service instead of deploying the static app. The repo now sets `"framework": null` in `vercel.json`, which forces Framework Preset **Other**, and builds only `dist/` through `scripts/build-vercel.mjs`.
+
+If a project still fails, open **Vercel → Project → Settings → Build and Deployment** and check:
+
+1. **Root Directory** is the repository root, not `mcp-bridge`.
+2. **Framework Preset** is **Other**.
+3. **Build Command** and **Output Directory** overrides are empty, or exactly `node scripts/build-vercel.mjs` and `dist`.
+4. Save, then redeploy the latest commit without build cache.
+
+The bridge is never part of the Vercel deployment. Only `dist/` is published: `index.html`, `style.css`, `app.js`, `mcpAdapter.js`, `data/restaurants.json`, the two Swiggy brand assets and the six food photos.
 
 ## Option 2 - Netlify
 
