@@ -1,0 +1,9 @@
+mcp-bridge
+tests
+deck
+docs
+.git
+.gitignore
+.env
+.env.*
+*.md
