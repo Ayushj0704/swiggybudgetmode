@@ -1,0 +1,19 @@
+{
+  "name": "budget-mode-mcp-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Optional localhost bridge that connects the Budget Mode prototype to Swiggy's live Food MCP server.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:all": "node --test tests/*.test.mjs ../tests/bill.test.js",
+    "smoke": "node scripts/live-smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3"
+  }
+}

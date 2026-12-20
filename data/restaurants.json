@@ -1,0 +1,137 @@
+{
+  "simulated": true,
+  "currency": "INR",
+  "notice": "All restaurants, menus, prices and coupons in this file are invented sample data for a student prototype. They are not real Swiggy listings or offers.",
+  "restaurants": [
+    {
+      "id": "annas-tiffin-room",
+      "name": "Anna's Tiffin Room",
+      "categories": ["rice", "beverages"],
+      "delivery_fee": 25,
+      "platform_fee": 6,
+      "gst_percent": 5,
+      "free_delivery_min": 149,
+      "items": [
+        { "id": "atr-01", "name": "Mini Curd Rice", "price": 89, "diet": "veg", "category": "rice" },
+        { "id": "atr-02", "name": "Lemon Rice", "price": 99, "diet": "veg", "category": "rice" },
+        { "id": "atr-03", "name": "Sambar Rice", "price": 119, "diet": "veg", "category": "rice" },
+        { "id": "atr-04", "name": "Veg Pulao", "price": 129, "diet": "veg", "category": "rice" },
+        { "id": "atr-05", "name": "Masala Buttermilk", "price": 29, "diet": "veg", "category": "beverages" }
+      ]
+    },
+    {
+      "id": "roll-junction",
+      "name": "Roll Junction",
+      "categories": ["rolls", "beverages"],
+      "delivery_fee": 29,
+      "platform_fee": 7,
+      "gst_percent": 5,
+      "free_delivery_min": 199,
+      "items": [
+        { "id": "rj-01", "name": "Aloo Roll", "price": 79, "diet": "veg", "category": "rolls" },
+        { "id": "rj-02", "name": "Egg Roll", "price": 99, "diet": "non-veg", "category": "rolls" },
+        { "id": "rj-03", "name": "Paneer Roll", "price": 109, "diet": "veg", "category": "rolls" },
+        { "id": "rj-04", "name": "Chicken Roll", "price": 139, "diet": "non-veg", "category": "rolls" },
+        { "id": "rj-05", "name": "Masala Chaas", "price": 35, "diet": "veg", "category": "beverages" }
+      ]
+    },
+    {
+      "id": "evening-chaat-corner",
+      "name": "Evening Chaat Corner",
+      "categories": ["snacks", "beverages"],
+      "delivery_fee": 29,
+      "platform_fee": 7,
+      "gst_percent": 5,
+      "free_delivery_min": 149,
+      "items": [
+        { "id": "ecc-01", "name": "Samosa (2 pcs)", "price": 49, "diet": "veg", "category": "snacks" },
+        { "id": "ecc-02", "name": "Vada Pav", "price": 49, "diet": "veg", "category": "snacks" },
+        { "id": "ecc-03", "name": "Poha", "price": 59, "diet": "veg", "category": "snacks" },
+        { "id": "ecc-04", "name": "Chole Bhature", "price": 109, "diet": "veg", "category": "snacks" },
+        { "id": "ecc-05", "name": "Masala Chai", "price": 20, "diet": "veg", "category": "beverages" }
+      ]
+    },
+    {
+      "id": "mithai-and-more",
+      "name": "Mithai & More",
+      "categories": ["sweets", "snacks"],
+      "delivery_fee": 25,
+      "platform_fee": 6,
+      "gst_percent": 5,
+      "free_delivery_min": 199,
+      "items": [
+        { "id": "mm-01", "name": "Gulab Jamun (2 pcs)", "price": 59, "diet": "veg", "category": "sweets" },
+        { "id": "mm-02", "name": "Namkeen Mix", "price": 49, "diet": "veg", "category": "snacks" },
+        { "id": "mm-03", "name": "Rasmalai (2 pcs)", "price": 89, "diet": "veg", "category": "sweets" },
+        { "id": "mm-04", "name": "Raj Kachori", "price": 99, "diet": "veg", "category": "snacks" },
+        { "id": "mm-05", "name": "Kaju Katli (100 g)", "price": 119, "diet": "veg", "category": "sweets" }
+      ]
+    },
+    {
+      "id": "campus-chai-point",
+      "name": "Campus Chai Point",
+      "categories": ["beverages", "snacks", "sweets"],
+      "delivery_fee": 25,
+      "platform_fee": 6,
+      "gst_percent": 5,
+      "free_delivery_min": 149,
+      "items": [
+        { "id": "ccp-01", "name": "Cutting Chai", "price": 20, "diet": "veg", "category": "beverages" },
+        { "id": "ccp-02", "name": "Bun Maska", "price": 45, "diet": "veg", "category": "snacks" },
+        { "id": "ccp-03", "name": "Filter Coffee", "price": 40, "diet": "veg", "category": "beverages" },
+        { "id": "ccp-04", "name": "Veg Sandwich", "price": 89, "diet": "veg", "category": "snacks" },
+        { "id": "ccp-05", "name": "Chocolate Brownie", "price": 99, "diet": "veg", "category": "sweets" }
+      ]
+    },
+    {
+      "id": "grill-and-rice-bowl",
+      "name": "Grill & Rice Bowl",
+      "categories": ["rice", "rolls"],
+      "delivery_fee": 35,
+      "platform_fee": 8,
+      "gst_percent": 5,
+      "free_delivery_min": 249,
+      "items": [
+        { "id": "grb-01", "name": "Veg Fried Rice", "price": 109, "diet": "veg", "category": "rice" },
+        { "id": "grb-02", "name": "Egg Fried Rice", "price": 119, "diet": "non-veg", "category": "rice" },
+        { "id": "grb-03", "name": "Paneer Roll", "price": 119, "diet": "veg", "category": "rolls" },
+        { "id": "grb-04", "name": "Chicken Rice Bowl", "price": 159, "diet": "non-veg", "category": "rice" },
+        { "id": "grb-05", "name": "Chicken Roll", "price": 149, "diet": "non-veg", "category": "rolls" }
+      ]
+    }
+  ],
+  "coupons": [
+    {
+      "code": "BUDGET50",
+      "type": "flat",
+      "value": 50,
+      "min_order": 149,
+      "max_discount": 50,
+      "applies_to": "all"
+    },
+    {
+      "code": "STUDENT20",
+      "type": "percent",
+      "value": 20,
+      "min_order": 99,
+      "max_discount": 40,
+      "applies_to": "all"
+    },
+    {
+      "code": "ROLLS30",
+      "type": "flat",
+      "value": 30,
+      "min_order": 129,
+      "max_discount": 30,
+      "applies_to": "roll-junction"
+    },
+    {
+      "code": "CHAI15",
+      "type": "percent",
+      "value": 15,
+      "min_order": 79,
+      "max_discount": 20,
+      "applies_to": "campus-chai-point"
+    }
+  ]
+}

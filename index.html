@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Budget Mode: a student prototype that shows meals whose final bill fits a budget. All data is simulated sample data." />
+  <title>Budget Mode — sample prototype</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="topline">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">₹</span>
+          <span class="brand-text">
+            <span class="brand-name">Budget Mode</span>
+            <span class="brand-tagline">Meals that fit your final bill.</span>
+          </span>
+        </div>
+        <span class="demo-tag" id="demo-tag" role="status">Demo uses sample data</span>
+      </div>
+
+      <nav class="stepper" aria-label="Prototype steps">
+        <ol>
+          <li><span class="step-num">1</span><span class="step-label">Budget</span></li>
+          <li><span class="step-num">2</span><span class="step-label">Craving</span></li>
+          <li><span class="step-num">3</span><span class="step-label">Meals</span></li>
+          <li><span class="step-num">4</span><span class="step-label">Bill</span></li>
+          <li><span class="step-num">5</span><span class="step-label">Done</span></li>
+        </ol>
+      </nav>
+    </header>
+
+    <!-- Optional localhost live-testing bridge. Hidden on plain static hosting. -->
+    <section id="live-bar" class="live-bar" aria-label="Optional live Swiggy MCP bridge" hidden>
+      <div class="live-bar-main">
+        <span class="live-dot" aria-hidden="true"></span>
+        <div class="live-copy">
+          <strong id="live-status-text">Optional live bridge</strong>
+          <p id="live-detail" class="live-detail"></p>
+        </div>
+      </div>
+      <div class="live-actions">
+        <button type="button" class="btn btn-primary btn-small" id="live-connect-btn" hidden>Connect Swiggy MCP</button>
+        <button type="button" class="btn btn-primary btn-small" id="live-use-btn" hidden>Use live data</button>
+        <button type="button" class="btn btn-secondary btn-small" id="live-change-address-btn" hidden>Change address</button>
+        <button type="button" class="btn btn-secondary btn-small" id="live-retry-btn" hidden>Retry connection</button>
+        <button type="button" class="btn btn-secondary btn-small" id="live-sample-btn" hidden>Use sample data</button>
+        <button type="button" class="btn btn-secondary btn-small" id="live-disconnect-btn" hidden>Disconnect</button>
+      </div>
+      <div id="live-address-panel" class="live-address-panel" hidden>
+        <p class="live-address-title">Choose the Swiggy delivery address for live quotes</p>
+        <div id="live-address-list" class="live-address-list"></div>
+      </div>
+    </section>
+
+    <main id="app">
+      <!-- 1. Budget picker -->
+      <section id="screen-budget" class="screen" aria-labelledby="budget-title">
+        <p class="eyebrow">Step 1 of 5</p>
+        <h1 id="budget-title">What's your budget for this meal?</h1>
+        <p class="lede">Pick a cap. We'll show only meals whose <strong>final bill</strong> — items, fees, GST and the best working coupon — fits inside it.</p>
+
+        <div class="budget-options">
+          <button type="button" class="budget-card budget-card-warm" data-budget="150">
+            <span class="budget-card-top">
+              <span class="budget-amount">Rs 150</span>
+              <span class="budget-arrow" aria-hidden="true">→</span>
+            </span>
+            <span class="budget-caption">Everyday meals</span>
+            <span class="budget-subcaption">Final bill included</span>
+          </button>
+          <button type="button" class="budget-card budget-card-cool" data-budget="200">
+            <span class="budget-card-top">
+              <span class="budget-amount">Rs 200</span>
+              <span class="budget-arrow" aria-hidden="true">→</span>
+            </span>
+            <span class="budget-caption">A little more room</span>
+            <span class="budget-subcaption">Final bill included</span>
+          </button>
+        </div>
+
+        <form id="custom-budget-form" class="custom-budget" novalidate>
+          <label for="custom-budget">Or enter your own budget (Rs)</label>
+          <div class="custom-row">
+            <input id="custom-budget" name="custom-budget" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 120" autocomplete="off" />
+            <button type="submit" class="btn btn-secondary">Use budget</button>
+          </div>
+          <p id="budget-error" class="field-error" role="alert" hidden></p>
+        </form>
+
+        <p class="fineprint">All restaurants, prices and coupons in this demo are made-up sample data. No real orders, payments or accounts.</p>
+      </section>
+
+      <!-- 2. Craving picker -->
+      <section id="screen-craving" class="screen" hidden aria-labelledby="craving-title">
+        <p class="eyebrow">Step 2 of 5</p>
+        <div class="context-row">
+          <span class="pill" id="craving-budget-pill">Budget not set</span>
+          <button type="button" class="link-btn" data-go="budget">Change budget</button>
+        </div>
+        <h2 id="craving-title">What are you craving?</h2>
+        <p class="lede">Pick a craving (or anything) and a diet. We'll build meals only from this sample menu.</p>
+
+        <fieldset class="chooser">
+          <legend>Craving</legend>
+          <div class="chips" id="category-chips">
+            <button type="button" class="chip is-selected" data-category="all" aria-pressed="true">Anything</button>
+            <button type="button" class="chip" data-category="rice" aria-pressed="false">Rice</button>
+            <button type="button" class="chip" data-category="rolls" aria-pressed="false">Rolls</button>
+            <button type="button" class="chip" data-category="snacks" aria-pressed="false">Snacks</button>
+            <button type="button" class="chip" data-category="sweets" aria-pressed="false">Sweets</button>
+            <button type="button" class="chip" data-category="beverages" aria-pressed="false">Beverages</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="chooser">
+          <legend>Diet</legend>
+          <div class="segmented" id="diet-toggle">
+            <button type="button" class="seg-btn is-selected" data-diet="all" aria-pressed="true">Any</button>
+            <button type="button" class="seg-btn" data-diet="veg" aria-pressed="false">Veg</button>
+            <button type="button" class="seg-btn" data-diet="non-veg" aria-pressed="false">Non-veg</button>
+          </div>
+        </fieldset>
+
+        <button type="button" class="btn btn-primary btn-block" id="show-meals-btn">Show meals that fit</button>
+        <p class="fineprint">Veg keeps the whole meal veg. Non-veg requires at least one non-veg item. Prices and coupons are simulated.</p>
+      </section>
+
+      <!-- 3. Results -->
+      <section id="screen-results" class="screen" hidden aria-labelledby="results-title">
+        <p class="eyebrow">Step 3 of 5</p>
+        <div class="context-row">
+          <span class="pill" id="results-context">—</span>
+        </div>
+        <h2 id="results-title">Meals that fit</h2>
+        <p class="lede" id="results-lede">Final bill includes items, delivery fee, platform fee, GST and the best valid coupon. Closest to your budget comes first.</p>
+
+        <div id="results-content" aria-live="polite"></div>
+
+        <div class="screen-actions">
+          <button type="button" class="btn btn-secondary" data-go="budget">Change budget</button>
+          <button type="button" class="btn btn-secondary" data-go="craving">Change craving</button>
+        </div>
+      </section>
+
+      <!-- 4. Cart and bill -->
+      <section id="screen-cart" class="screen" hidden aria-labelledby="cart-title">
+        <p class="eyebrow">Step 4 of 5</p>
+        <h2 id="cart-title">Cart and bill</h2>
+        <p class="lede" id="cart-lede">Check the final total before placing a simulated order.</p>
+
+        <div id="cart-content" aria-live="polite"></div>
+
+        <div class="screen-actions">
+          <button type="button" class="btn btn-primary btn-block" id="place-order-btn">Place order (simulated)</button>
+          <button type="button" class="btn btn-secondary btn-block" data-go="results">Back to meals</button>
+        </div>
+      </section>
+
+      <!-- 5. Confirmation -->
+      <section id="screen-confirm" class="screen" hidden aria-labelledby="confirm-title">
+        <p class="eyebrow">Step 5 of 5</p>
+        <div id="confirm-content" aria-live="polite"></div>
+        <div class="screen-actions">
+          <button type="button" class="btn btn-primary btn-block" id="start-over-btn">Start over</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p><strong id="footer-lead">Demo uses sample data.</strong> <span id="footer-detail">Student concept prototype for a case competition. Not affiliated with or endorsed by Swiggy. No real orders, payments, accounts or backend.</span></p>
+    </footer>
+  </div>
+
+  <script src="mcpAdapter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
